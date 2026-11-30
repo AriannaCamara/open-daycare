@@ -1,6 +1,6 @@
 # SPEC 29 — Publicación desde la familia
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 16 (staff post publishing), SPEC 24 (family feed), SPEC 25 (post detail), SPEC 09 (RLS)
 > **Fecha:** 2026-11-26
 > **Objetivo:** Permitir al parent crear, editar y borrar sus propias publicaciones con fotos desde el feed familiar, reusando el modal de la SPEC 16 con una variante acotada.
