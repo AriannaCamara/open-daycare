@@ -42,16 +42,16 @@ Esta spec no introduce datos nuevos. Es una página estática sin fetch: no toca
 
 ## Criterios de aceptación
 
-- [ ] Abrir `/` sin sesión muestra la landing (no redirige a `/login` ni a ningún otro lado).
-- [ ] El CTA "Iniciar sesión" navega a `/login` y el formulario funciona igual que antes.
-- [ ] Abrir `/` con sesión de staff redirige a `/staff`.
-- [ ] Abrir `/` con sesión de parent redirige a `/family`.
-- [ ] `/login` con sesión sigue redirigiendo (a `/` y de ahí al panel) sin bucle infinito.
-- [ ] La landing presenta al menos 3 features reales de la app (feed, resumen del día, avisos o fotos).
-- [ ] El CTA explica que las cuentas son por invitación (no hay botón de registro).
-- [ ] `metadata` de la página define title y description propios (distintos del layout).
-- [ ] La landing se ve bien en 1440, 768 y 375 sin scroll horizontal.
-- [ ] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas 1440/768/375 en `.playwright-mcp/`.
+- [x] Abrir `/` sin sesión muestra la landing (no redirige a `/login` ni a ningún otro lado).
+- [x] El CTA "Iniciar sesión" navega a `/login` y el formulario funciona igual que antes.
+- [x] Abrir `/` con sesión de staff redirige a `/staff`.
+- [x] Abrir `/` con sesión de parent redirige a `/family`.
+- [x] `/login` con sesión sigue redirigiendo (a `/` y de ahí al panel) sin bucle infinito.
+- [x] La landing presenta al menos 3 features reales de la app (feed, resumen del día, avisos o fotos).
+- [x] El CTA explica que las cuentas son por invitación (no hay botón de registro).
+- [x] `metadata` de la página define title y description propios (distintos del layout).
+- [x] La landing se ve bien en 1440, 768 y 375 sin scroll horizontal.
+- [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas 1440/768/375 en `.playwright-mcp/`.
 
 ## Decisiones tomadas y descartadas
 
@@ -67,6 +67,7 @@ Esta spec no introduce datos nuevos. Es una página estática sin fetch: no toca
 5. **Server component sin `"use client"`**: no hay estado ni interacción más allá de un `<Link>`; menos JS en el bundle y compatible con prerender estático.
 6. **Mismo copy que el login**: el titular y subtítulo se reutilizan tal cual del hero de `login-form.tsx` (aunque ahí viven como JSX plano) para mantener una sola voz de marca; se decidió duplicar el texto en la landing en vez de extraerlo a un componente compartido, para no tocar el login en esta spec.
 7. **Diseño nuevo inspirado en el hero del login**: no existe mockup de landing en `references/pantallas/` (`index.dc.html` es solo un índice de prototipos, no una pantalla); se sigue la paleta del tema (`--color-accent`, gradientes del hero de login, `font-display`) para que sea coherente.
+8. **Migración `reset_test_passwords` (verificación con sesión)**: la verificación de los criterios "con sesión" necesitaba credenciales y ninguna funcionaba (SPEC 30 rotó la contraseña del staff y el parent de prueba no tenía contraseña propia). Con autorización del usuario se creó `supabase/migrations/20261201194221_reset_test_passwords.sql`: restaura `staff@opendaycare.dev` → `StaffTest123!` y fija `daniel@test.com` → `ParentTest123!`; la cuenta personal (`ariannaisabel795@gmail.com`, contraseña `12345678` de la SPEC 12) no se tocó.
 
 ## Riesgos
 
