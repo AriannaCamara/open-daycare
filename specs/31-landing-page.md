@@ -1,6 +1,6 @@
 # SPEC 31 — Landing page pública en `/`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 09 (auth y protección de rutas), SPEC 22 (rebrand Huellitas)
 > **Fecha:** 2026-12-01
 > **Objetivo:** Crear una landing page pública en la raíz `/` que presente Huellitas a un visitante sin sesión y lo lleve a `/login`, sin romper el redirect al panel por rol cuando ya hay sesión.
