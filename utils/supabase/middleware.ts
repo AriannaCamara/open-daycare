@@ -5,11 +5,14 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
 // Rutas que no requieren sesión; todo lo demás queda protegido por defecto.
-const PUBLIC_PATHS = ["/login", "/activate-account", "/reset-password"];
+// La raíz "/" renderiza la landing pública (SPEC 31).
+const PUBLIC_PATHS = ["/", "/login", "/activate-account", "/reset-password"];
 
 // Rutas públicas que además se quedan accesibles si ya hay sesión: el proxy
 // no debe mandarlas a "/" ni a "/login" mientras el usuario trabaja en ellas.
-const SESSION_EXEMPT_PATHS = ["/activate-account", "/reset-password"];
+// "/" va acá para que con sesión no caiga en "pública → /" (loop infinito):
+// así llega al redirect ya existente de la raíz → panel por rol (SPEC 31).
+const SESSION_EXEMPT_PATHS = ["/", "/activate-account", "/reset-password"];
 
 const isPublicPath = (pathname: string) => PUBLIC_PATHS.includes(pathname);
 
@@ -80,9 +83,9 @@ export const updateSession = async (request: NextRequest) => {
 
   // Sin sesión en ruta protegida → /login; con sesión en ruta pública → /
   // (el ciclo siguiente resuelve el panel según rol).
-  // Excepción: /activate-account y /reset-password se quedan accesibles con
-  // sesión (aceptar una invitación, o guardar la contraseña nueva sin que el
-  // proxy pierda el formulario).
+  // Excepción: / (landing), /activate-account y /reset-password se quedan
+  // accesibles con sesión (la landing no debe mandar a "/" otra vez; aceptar
+  // una invitación o guardar la contraseña nueva sin perder el formulario).
   if (!hasSession && !isPublic) {
     return redirectWithSession(request, supabaseResponse, "/login");
   }
