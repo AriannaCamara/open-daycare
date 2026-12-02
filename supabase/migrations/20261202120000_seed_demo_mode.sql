@@ -56,6 +56,22 @@ set role = 'staff',
     status = 'active'
 where id = 'd3000000-0000-4000-8000-00000000d301';
 
+-- GoTrue escanea las columnas token como string no-nulo: NULL rompe TODO
+-- login ("Scan error on column confirmation_token"). Mismo fix que SPEC 09
+-- (20261021115500_fix_auth_seed_token_nulls); se normaliza a '' acá mismo
+-- para no depender de volver a correr esa migración.
+
+update auth.users
+set confirmation_token = coalesce(confirmation_token, ''),
+    recovery_token = coalesce(recovery_token, ''),
+    email_change = coalesce(email_change, ''),
+    email_change_token_new = coalesce(email_change_token_new, ''),
+    email_change_token_current = coalesce(email_change_token_current, ''),
+    phone_change = coalesce(phone_change, ''),
+    phone_change_token = coalesce(phone_change_token, ''),
+    reauthentication_token = coalesce(reauthentication_token, '')
+where id = 'd3000000-0000-4000-8000-00000000d301';
+
 insert into auth.identities (
   provider_id,
   user_id,
