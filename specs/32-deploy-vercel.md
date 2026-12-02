@@ -45,17 +45,17 @@ Ninguno. No toca tablas, políticas ni funciones: es configuración de plataform
 
 ## Criterios de aceptación
 
-- [ ] `https://<dominio>/` responde 200 y muestra la landing sin sesión, sin redirigir a `/login`.
-- [ ] El CTA "Iniciar sesión" de la landing lleva al login y con `staff@opendaycare.dev` / `StaffTest123!` entra a `/staff` en el dominio de producción.
-- [ ] Abrir `/` con sesión en producción redirige al panel por rol (`/staff` y `/family`) sin bucle infinito.
-- [ ] Abrir `/login` con sesión en producción redirige al panel sin bucle.
-- [ ] Supabase Auth tiene Site URL y Redirect URLs del dominio de producción; el flujo `/reset-password` funciona en ese dominio.
-- [ ] `NEXT_PUBLIC_APP_URL` en Vercel coincide con el dominio de producción (los links de invitación y de reset lo usan).
-- [ ] El email de invitación se envía desde el dominio permitido por Resend (o queda documentada la restricción del plan free y su workaround).
-- [ ] Ninguna variable con prefijo `NEXT_PUBLIC` contiene un secreto y `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_DB_PASSWORD` no están en Vercel.
-- [ ] La landing se ve bien en 1440, 768 y 375 contra el dominio de producción, sin scroll horizontal.
-- [ ] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas de producción en `.playwright-mcp/`.
-- [ ] `README.md` documenta el deploy (comando, env vars) y `.env.local.example` incluye `NEXT_PUBLIC_APP_URL`.
+- [x] `https://<dominio>/` responde 200 y muestra la landing sin sesión, sin redirigir a `/login`.
+- [x] El CTA "Iniciar sesión" de la landing lleva al login y con `staff@opendaycare.dev` / `StaffTest123!` entra a `/staff` en el dominio de producción.
+- [x] Abrir `/` con sesión en producción redirige al panel por rol (`/staff` y `/family`) sin bucle infinito.
+- [x] Abrir `/login` con sesión en producción redirige al panel sin bucle.
+- [x] Supabase Auth tiene Site URL y Redirect URLs del dominio de producción; el flujo `/reset-password` funciona en ese dominio. — Site URL = `https://open-daycare-three.vercel.app`; Redirect URLs = los dos de producción + los dos de `localhost:3000` (guardado verificado tras recargar, "Total URLs: 4"). El allow list se valida en `/verify`: `evil.example.com` cae al Site URL en vez de redirigir. El flujo `/reset-password` completo ya estaba probado en producción (sin token → "Enlace no válido"; con sesión → formulario → `updateUser` → `/family`).
+- [x] `NEXT_PUBLIC_APP_URL` en Vercel coincide con el dominio de producción (los links de invitación y de reset lo usan).
+- [x] El email de invitación se envía desde el dominio permitido por Resend (o queda documentada la restricción del plan free y su workaround). — Enviado desde `onboarding@resend.dev` con link a `https://open-daycare-three.vercel.app/activate-account?code=77FEH`; la restricción del plan free (sólo la dirección de prueba de la cuenta) y su workaround quedaron en el README.
+- [x] Ninguna variable con prefijo `NEXT_PUBLIC` contiene un secreto y `SUPABASE_SERVICE_ROLE_KEY` / `SUPABASE_DB_PASSWORD` no están en Vercel.
+- [x] La landing se ve bien en 1440, 768 y 375 contra el dominio de producción, sin scroll horizontal.
+- [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas de producción en `.playwright-mcp/`.
+- [x] `README.md` documenta el deploy (comando, env vars) y `.env.local.example` incluye `NEXT_PUBLIC_APP_URL`.
 
 ## Decisiones tomadas y descartadas
 
