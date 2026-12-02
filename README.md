@@ -32,6 +32,7 @@ Abre [http://localhost:3000](http://localhost:3000). La página se actualiza aut
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase (`https://<project_ref>.supabase.co`) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key (antes `anon`) del proyecto |
+| `NEXT_PUBLIC_APP_URL` | URL base de la app: `http://localhost:3000` en local y el dominio de producción en Vercel. La usan los links de invitación y el `redirectTo` de recuperación |
 | `RESEND_API_KEY` | API key de Resend para envío de emails |
 
 `.env` (gitignored, **nunca commitear**):
@@ -135,6 +136,41 @@ Todo cambio de schema vive en un archivo SQL versionado:
 4. Verificar con queries de prueba y revisar los advisors de seguridad.
 
 Schema de referencia (aún no implementado por completo): `../07-DB-Schema/opendaycare-database-schema.md`.
+
+## Deploy (Vercel)
+
+Producción: **https://open-daycare-three.vercel.app** (proyecto `open-daycare`, team `ariannas-projects-ae480028`, `Vercel CLI 64.5.0`).
+
+**Cómo se publica:** el proyecto está conectado a GitHub (`AriannaCamara/open-daycare`, rama de producción `master`), así que **cada push a `master` despliega en producción solo**. Para publicar a mano desde la máquina local:
+
+```bash
+vercel --prod
+```
+
+**Variables de entorno:** viven en Vercel (Production y Preview), nunca en el repo.
+
+| Variable | Entornos | Notas |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Production, Preview | URL del proyecto Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Production, Preview | Publishable key |
+| `NEXT_PUBLIC_APP_URL` | Production, Preview | `https://open-daycare-three.vercel.app` |
+| `RESEND_API_KEY` | Production, Preview | server-side, email de invitación |
+
+- **No** lleva `SUPABASE_SERVICE_ROLE_KEY` ni `SUPABASE_DB_PASSWORD`: la app no los usa en runtime (sesión por cookies + RLS).
+- Antes de cada deploy conviene confirmar que `.env.local` (local) y las variables de Vercel apuntan al **mismo** proyecto Supabase: si difieren, el build de producción usa el de Vercel y el login falla en silencio.
+- Cualquier variable `NEXT_PUBLIC_` se inyecta en el bundle en tiempo de build: cambiarla en Vercel requiere **redesplegar**.
+
+**Para regenerar `.env.local`:**
+
+```bash
+cp .env.local.example .env.local          # y completar con los valores del equipo
+# o exportar los valores del proyecto desde Vercel:
+vercel env pull .env.local --environment production
+```
+
+**Configuración de Supabase Auth (una vez por dominio):** en el dashboard → Authentication → URL Configuration, dejar **Site URL** = dominio de producción y **Redirect URLs** = `<dominio>/reset-password` y `<dominio>/activate-account`, conservando `http://localhost:3000` para el desarrollo local.
+
+**Limitación del plan free de Resend (email de invitación):** el remitente es `onboarding@resend.dev` (dominio no verificado) y Resend **sólo acepta enviar a la dirección de prueba de la cuenta**; cualquier otro destino responde `422 validation_error` ("Invalid `to` field…"). Workaround: usar esa dirección de prueba para verificar el flujo en producción (el link llega con el dominio correcto) y, para destinos reales, verificar un dominio propio en Resend o subir de plan.
 
 ## Estructura
 
