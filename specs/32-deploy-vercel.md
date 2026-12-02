@@ -1,6 +1,6 @@
 # SPEC 32 — Deploy en Vercel (producción)
 
-> **Estado:** aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 09 (auth), SPEC 12 (invitaciones), SPEC 30 (reset de contraseña), SPEC 31 (landing en `/`)
 > **Fecha:** 2026-12-01
 > **Objetivo:** Publicar la app en Vercel bajo un dominio estable para que un revisor pueda abrirla sin entorno local.
