@@ -57,13 +57,13 @@ create policy children_select on public.children
 drop policy if exists children_insert on public.children;
 create policy children_insert on public.children
   for insert to authenticated
-  with_check (public.is_staff_of_room(room_id));
+  with check (public.is_staff_of_room(room_id));
 
 drop policy if exists children_update on public.children;
 create policy children_update on public.children
   for update to authenticated
   using (public.is_staff_of_child(id))
-  with_check (public.is_staff_of_room(room_id));
+  with check (public.is_staff_of_room(room_id));
 
 -- 4. daily_summaries: staff de la guardería del niño o su padre -------------
 
@@ -75,13 +75,13 @@ create policy daily_summaries_select_staff_or_parent on public.daily_summaries
 drop policy if exists daily_summaries_insert_staff on public.daily_summaries;
 create policy daily_summaries_insert_staff on public.daily_summaries
   for insert to authenticated
-  with_check (public.is_staff_of_child(child_id));
+  with check (public.is_staff_of_child(child_id));
 
 drop policy if exists daily_summaries_update_staff on public.daily_summaries;
 create policy daily_summaries_update_staff on public.daily_summaries
   for update to authenticated
   using (public.is_staff_of_child(child_id))
-  with_check (public.is_staff_of_child(child_id));
+  with check (public.is_staff_of_child(child_id));
 
 -- 5. child_profile / child_notes: el branch staff pasa a is_staff_of_child ---
 
@@ -102,7 +102,7 @@ create policy child_notes_select_staff_or_parent on public.child_notes
 drop policy if exists posts_insert_author on public.posts;
 create policy posts_insert_author on public.posts
   for insert to authenticated
-  with_check (
+  with check (
     author_id = (select auth.uid())
     and (
       (is_staff() and (room_id is null or public.is_staff_of_room(room_id)))
@@ -129,7 +129,7 @@ create policy posts_update_author on public.posts
     author_id = (select auth.uid())
     and (is_staff() or type <> 'announcement'::public.post_type)
   )
-  with_check (
+  with check (
     author_id = (select auth.uid())
     and (
       (is_staff() and (room_id is null or public.is_staff_of_room(room_id)))
