@@ -137,6 +137,32 @@ Todo cambio de schema vive en un archivo SQL versionado:
 
 Schema de referencia (aún no implementado por completo): `../07-DB-Schema/opendaycare-database-schema.md`.
 
+## Modo demo (SPEC 33)
+
+La landing tiene un botón **"Ver demo"** que inicia sesión con una cuenta staff de guardería demo (sandbox: escrituras permitidas, los datos se resetean a mano):
+
+- **Cuenta:** `demo@opendaycare.dev` / `DemoTest123!`
+- **Guardería:** "Guardería Demo" (UUID fijo `d3000000-…-d300`), 2 salas, 5 niños, 8 posts (los 7 tipos del enum + 2 anuncios), fotos, reacciones, comentarios y resumen del día.
+- La contraseña vive sólo en `app/_actions/demo.ts` (server action): no entra al bundle del cliente.
+
+**Fotos demo:** los placeholders están en `public/demo/`; para (re)subirlas al bucket privado `post-photos`:
+
+```bash
+node --env-file=.env.local scripts/upload-demo-photos.mjs
+```
+
+Hace login como el staff demo (sin service role) y verifica cada path con URL firmada.
+
+**Reset** (si un visitador ensucia los datos): `scripts/reset-demo.sql` borra todas las filas demo en orden de FK; después reaplicar la migración (es idempotente):
+
+```bash
+# 1. correr scripts/reset-demo.sql (dashboard SQL editor o MCP execute_sql)
+# 2. reaplicar supabase/migrations/20261202120000_seed_demo_mode.sql
+#    (sólo inserta filas faltantes: on conflict do nothing)
+```
+
+Los objetos de Storage no se borran con el reset; si hay fotos huérfanas de visitadores, limpiarlas desde el dashboard (Storage → `post-photos`).
+
 ## Deploy (Vercel)
 
 Producción: **https://open-daycare-three.vercel.app** (proyecto `open-daycare`, team `ariannas-projects-ae480028`, `Vercel CLI 64.5.0`).
@@ -179,6 +205,7 @@ app/                  # pantallas (App Router)
 references/pantallas/  # prototipos .dc.html — fuente de verdad del diseño
 references/screenshots/# capturas de esas pantallas
 supabase/migrations/  # migraciones SQL
+scripts/               # utilidades locales (upload/reset del modo demo)
 specs/                # especificaciones spec-driven (specs/NN-slug.md)
 .agents/skills/       # skills del agente (spec, spec-impl, supabase, …)
 utils/supabase/       # helpers del cliente Supabase (server/client/middleware)
