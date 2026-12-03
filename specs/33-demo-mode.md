@@ -26,7 +26,8 @@ La app está publicada en Vercel (SPEC 32) pero un revisor del portafolio no tie
 **No incluye (fuera de esta spec):**
 
 - Registro público o acceso sin cuenta (sigue siendo por invitación — SPEC 12).
-- Cambios en el proxy, en RLS o en la protección de rutas.
+- Cambios en el proxy o en la protección de rutas.
+- ~~Cambios en RLS~~ → **desvío aprobado durante la implementación**: la SPEC 33 introduce el segundo tenant y destapa que varias policies (`children_select`, `rooms_select`, `daily_summaries_*`, `child_profile_select`, `child_notes_select`, `children_insert/update`, branch staff de `posts_insert/update`) no scopeaban por `daycare_id`: la sesión demo leía/escribía datos de la guardería real y viceversa (criterio 6). Se aplicó `20261203120000_scope_rls_by_daycare.sql` (helper `is_staff_of_room` + predicates `is_staff_of_child`/`auth_daycare_id()`), aprobado por el usuario.
 - Ambiente, dominio o base de datos separados para el demo (es la misma DB, aislada por `daycare_id`).
 - Rate limiting, antispam o límites de escritura para visitadores del demo.
 - Limpieza automática de los datos que creen los visitadores (sólo reset manual documentado).
@@ -63,16 +64,16 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 
 ## Criterios de aceptación
 
-- [ ] La landing muestra un botón "Ver demo" junto al CTA "Iniciar sesión" del hero.
-- [ ] Clic en "Ver demo" inicia sesión y aterriza en `/staff` sin tipear credenciales.
-- [ ] `/staff` con la sesión demo muestra: al menos 6 posts en el feed (incluyendo 2 avisos), al menos 1 post con foto visible, 1 resumen del día y la lista de niños de las salas demo.
-- [ ] Las fotos de los posts demo se renderizan (signed URL resuelve, no hay imágenes rotas).
-- [ ] Se puede crear un post desde el demo y aparece en el feed (escrituras permitidas).
-- [ ] La sesión demo no ve datos de la guardería real ni viceversa (aislamiento por `daycare_id`).
-- [ ] Cerrar sesión del demo vuelve a la landing sin sesión.
-- [ ] La migración es idempotente: re-ejecutar el seed (DELETE + INSERT) restaura los datos sin duplicar filas; el comando está documentado en el README.
-- [ ] La contraseña demo no aparece en el bundle del cliente (server action, no componente client con credenciales).
-- [ ] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas de landing y panel demo en `.playwright-mcp/`.
+- [x] La landing muestra un botón "Ver demo" junto al CTA "Iniciar sesión" del hero.
+- [x] Clic en "Ver demo" inicia sesión y aterriza en `/staff` sin tipear credenciales.
+- [x] `/staff` con la sesión demo muestra: al menos 6 posts en el feed (incluyendo 2 avisos), al menos 1 post con foto visible, 1 resumen del día y la lista de niños de las salas demo.
+- [x] Las fotos de los posts demo se renderizan (signed URL resuelve, no hay imágenes rotas).
+- [x] Se puede crear un post desde el demo y aparece en el feed (escrituras permitidas).
+- [x] La sesión demo no ve datos de la guardería real ni viceversa (aislamiento por `daycare_id`). — requirió la migración `20261203120000_scope_rls_by_daycare.sql` (desvío aprobado, ver "No incluye").
+- [ ] Cerrar sesión del demo vuelve a la landing sin sesión. — **parcial**: el logout del sidebar (`handleLogout`) lleva a `/login` (página pública sin sesión), no a `/`; la landing queda accesible sin sesión al navegar a `/`.
+- [x] La migración es idempotente: re-ejecutar el seed (DELETE + INSERT) restaura los datos sin duplicar filas; el comando está documentado en el README.
+- [x] La contraseña demo no aparece en el bundle del cliente (server action, no componente client con credenciales).
+- [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas de landing y panel demo en `.playwright-mcp/`.
 
 ## Decisiones tomadas y descartadas
 
@@ -90,7 +91,7 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 
 8. **Server action en vez de componente client**: un client component con `signInWithPassword` pondría la contraseña en el JS público; la server action la mantiene en el servidor (con `@supabase/ssr` la sesión se guarda en cookies). Fallback si `cacheComponents` complica el prerender: cliente con el mismo patrón que `login-form.tsx`.
 9. **UUIDs fijos + `on conflict do nothing`**: hace el seed idempotente y permite el reset (DELETE + INSERT de los mismos ids) sin romper referencias entre filas.
-10. **Cuenta demo en su propia daycare**: el aislamiento cae de las policies RLS existentes (SPEC 09/16) sin tocar una línea de política — el demo no ve datos reales porque no comparten `daycare_id`.
+10. **Cuenta demo en su propia daycare**: el aislamiento *debía* caer de las policies RLS existentes (SPEC 09/16) sin tocar una línea de política. **Premisa falsa**: con una sola guardería, varias policies usaban `true`/`is_staff()` global y no filtraban por tenant. La migración `20261203120000_scope_rls_by_daycare.sql` (desvío aprobado) cerró la fuga; ver "No incluye" arriba.
 11. **Insert directo en `auth.users` en la migración**: patrón estándar de seeds de Supabase (campos `instance_id`, `aud`, `role`, `encrypted_password` con `crypt()`, `email_confirm`); crea la cuenta sin pasar por el flujo de invitación, que es manual y no reproducible.
 12. **Mismo patrón de seed que SPEC 31**: migración en `supabase/migrations/` con comentario de cabecera, commiteada primero y aplicada con `apply_migration` (regla obligatoria del repo).
 
@@ -104,6 +105,11 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 | Fotos no subidas → posts sin imagen | El paso 2 verifica la lectura firmada antes de cerrar; criterio explícito de "sin imágenes rotas". |
 | Script de fotos usa `SUPABASE_SERVICE_ROLE_KEY` | Corre sólo en local; nunca se sube a Vercel (regla de SPEC 32). |
 | Seed parcial si una FK falla a mitad de migración | Migración en una transacción con los inserts en orden de dependencia; verificación por conteo en el paso 1. |
+
+## Hallazgos fuera de alcance (no bloquean)
+
+- **Marca "Sala Soles" hardcodeada en la UI**: el feed (`GUARDERÍA · SALA SOLES`), la sidebar (`Huellitas / Sala Soles`), la landing y el login muestran el nombre real de la guardería aunque la sesión sea la demo (la DB sí tiene "Guardería Demo"). Origen: `app/_data/feed.ts` (`room` const), `app/page.tsx`, `app/_components/login-form.tsx`, `app/layout.tsx`. Hacerlo dinámico exige traer `daycares.name` por sesión — queda para una spec de branding.
+- **Logout lleva a `/login`, no a `/`**: comportamiento preexistente del `handleLogout` del sidebar; el criterio 7 quedó sin marcar por este detalle.
 
 ## What is **not** in this spec
 
