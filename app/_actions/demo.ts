@@ -8,9 +8,11 @@ import { createClient } from "@/utils/supabase/server";
 const DEMO_EMAIL = "demo@opendaycare.dev";
 const DEMO_PASSWORD = "DemoTest123!";
 
-// Cierra la sesión previa (si la hubiera) y entra como staff demo; el proxy
-// redirige por rol a /staff. Cualquier fallo vuelve al login sin detalle
-// (no exponemos si la cuenta demo existe o no).
+// Cierra la sesión previa (si la hubiera) y entra como staff demo. La cuenta
+// es staff por diseño, así que se redirige directo a /staff: un redirect a "/"
+// haría que el proxy lo mande de vuelta, y en ese rebote el history queda
+// desincronizado (árbol de /staff con la URL en "/"). Cualquier fallo vuelve
+// al login sin detalle (no exponemos si la cuenta demo existe o no).
 export async function loginAsDemo(): Promise<void> {
   const supabase = await createClient();
 
@@ -26,5 +28,5 @@ export async function loginAsDemo(): Promise<void> {
     redirect("/login");
   }
 
-  redirect("/");
+  redirect("/staff");
 }

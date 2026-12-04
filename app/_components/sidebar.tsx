@@ -3,10 +3,9 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
+import { logoutToLanding } from "@/app/_actions/auth";
 import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
 import { requestNewPost } from "@/app/_components/new-post-trigger";
-import type { SidebarRoom } from "@/app/_data/feed";
 import type { SidebarUser } from "@/app/_data/session";
 
 type SidebarPanel = "staff" | "family";
@@ -14,9 +13,9 @@ type SidebarPanel = "staff" | "family";
 interface SidebarProps {
   user: SidebarUser;
   panel: SidebarPanel;
-  // Nombre de sala para el subtítulo del panel staff; el panel familia
-  // muestra "Familia" y no lo necesita.
-  room?: SidebarRoom;
+  // Nombre de la guardería para el subtítulo del panel staff (por sesión);
+  // el panel familia muestra "Familia" y no lo necesita.
+  daycareName?: string;
 }
 
 interface SidebarContentProps extends SidebarProps {
@@ -218,7 +217,7 @@ function isActivePath(pathname: string, href: string): boolean {
 function SidebarContent({
   user,
   panel,
-  room,
+  daycareName,
   onNavigate,
 }: SidebarContentProps) {
   const router = useRouter();
@@ -233,9 +232,9 @@ function SidebarContent({
       .sort((a, b) => b.length - a.length)[0] ?? "";
 
   async function handleLogout() {
-    await createClient().auth.signOut();
-    router.push("/login");
-    router.refresh();
+    // Server action (ver app/_actions/auth.ts): un push("/") reutilizaría el
+    // redirect "/" → panel que cacheó el login.
+    await logoutToLanding();
   }
 
   return (
@@ -253,7 +252,7 @@ function SidebarContent({
             {BRAND_NAME}
           </div>
           <div className="mt-0.5 text-[11.5px] text-muted-strong">
-            {panel === "family" ? "Familia" : room?.roomName}
+            {panel === "family" ? "Familia" : daycareName}
           </div>
         </div>
       </Link>
@@ -321,7 +320,7 @@ function SidebarContent({
   );
 }
 
-export function Sidebar({ user, panel, room }: SidebarProps) {
+export function Sidebar({ user, panel, daycareName }: SidebarProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -356,7 +355,7 @@ export function Sidebar({ user, panel, room }: SidebarProps) {
             <SidebarContent
               user={user}
               panel={panel}
-              room={room}
+              daycareName={daycareName}
               onNavigate={() => setOpen(false)}
             />
           </div>
@@ -364,7 +363,7 @@ export function Sidebar({ user, panel, room }: SidebarProps) {
       )}
 
       <aside className="sticky top-0 hidden h-screen w-[248px] flex-none flex-col border-r border-border bg-surface px-4 py-6 lg:flex">
-        <SidebarContent user={user} panel={panel} room={room} />
+        <SidebarContent user={user} panel={panel} daycareName={daycareName} />
       </aside>
     </>
   );

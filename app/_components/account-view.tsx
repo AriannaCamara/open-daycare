@@ -8,9 +8,9 @@ import {
   updateNotificationSettings,
   updateProfileName,
 } from "@/app/_actions/account";
+import { logoutToLanding } from "@/app/_actions/auth";
 import { Avatar } from "@/app/_components/avatar";
 import type { FamilyChild } from "@/app/_data/family-children";
-import { createClient } from "@/utils/supabase/client";
 
 interface AccountViewProps {
   panel: "staff" | "family";
@@ -242,9 +242,9 @@ export function AccountView({
   }
 
   async function handleLogout() {
-    await createClient().auth.signOut();
-    router.push("/login");
-    router.refresh();
+    // Server action (ver app/_actions/auth.ts): un push("/") reutilizaría el
+    // redirect "/" → panel que cacheó el login.
+    await logoutToLanding();
   }
 
   const [notifyLabel, summaryLabel] = notificationLabels[panel];

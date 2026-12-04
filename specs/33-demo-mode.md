@@ -11,8 +11,8 @@ La app está publicada en Vercel (SPEC 32) pero un revisor del portafolio no tie
 
 ## Alcance
 
-1. **Botón "Ver demo" en la landing** (`app/page.tsx`): botón secundario junto al CTA "Iniciar sesión" del hero. Al pulsarlo, una server action inicia sesión con la cuenta demo y redirige a `/` (el proxy lo lleva a `/staff` por rol).
-2. **Server action de demo** (`app/_actions/demo.ts`): `loginAsDemo()` usa `signInWithPassword` con `createClient()` de `utils/supabase/server` y luego `redirect("/")`. La contraseña demo no se expone en el bundle del cliente.
+1. **Botón "Ver demo" en la landing** (`app/page.tsx`): botón secundario junto al CTA "Iniciar sesión" del hero. Al pulsarlo, una server action inicia sesión con la cuenta demo y redirige a `/staff` (ver decisión 13).
+2. **Server action de demo** (`app/_actions/demo.ts`): `loginAsDemo()` usa `signInWithPassword` con `createClient()` de `utils/supabase/server` y luego `redirect("/staff")` (cuenta staff por diseño; ver decisión 13). La contraseña demo no se expone en el bundle del cliente.
 3. **Seed de datos demo** (migración `supabase/migrations/20261202*_seed_demo_mode.sql`): crea una guardería con nombre claramente demo y la poblala de punta a punta:
    - 1 daycare ("Guardería Demo"), 1 cuenta staff demo (`demo@opendaycare.dev`).
    - 2 salas, 4–6 niños con nombres ficticios.
@@ -70,7 +70,7 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 - [x] Las fotos de los posts demo se renderizan (signed URL resuelve, no hay imágenes rotas).
 - [x] Se puede crear un post desde el demo y aparece en el feed (escrituras permitidas).
 - [x] La sesión demo no ve datos de la guardería real ni viceversa (aislamiento por `daycare_id`). — requirió la migración `20261203120000_scope_rls_by_daycare.sql` (desvío aprobado, ver "No incluye").
-- [ ] Cerrar sesión del demo vuelve a la landing sin sesión. — **parcial**: el logout del sidebar (`handleLogout`) lleva a `/login` (página pública sin sesión), no a `/`; la landing queda accesible sin sesión al navegar a `/`.
+- [x] Cerrar sesión del demo vuelve a la landing sin sesión. — el logout (`handleLogout`) era un `router.push("/")` que rebotaba al panel porque el router cacheaba el redirect `/` → panel que había hecho el proxy al iniciar sesión; ahora va por la server action `app/_actions/auth.ts` (`logoutToLanding()`, `signOut()` + `redirect("/")`), usada por el sidebar y por "Mi cuenta".
 - [x] La migración es idempotente: re-ejecutar el seed (DELETE + INSERT) restaura los datos sin duplicar filas; el comando está documentado en el README.
 - [x] La contraseña demo no aparece en el bundle del cliente (server action, no componente client con credenciales).
 - [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas de landing y panel demo en `.playwright-mcp/`.
@@ -94,6 +94,9 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 10. **Cuenta demo en su propia daycare**: el aislamiento *debía* caer de las policies RLS existentes (SPEC 09/16) sin tocar una línea de política. **Premisa falsa**: con una sola guardería, varias policies usaban `true`/`is_staff()` global y no filtraban por tenant. La migración `20261203120000_scope_rls_by_daycare.sql` (desvío aprobado) cerró la fuga; ver "No incluye" arriba.
 11. **Insert directo en `auth.users` en la migración**: patrón estándar de seeds de Supabase (campos `instance_id`, `aud`, `role`, `encrypted_password` con `crypt()`, `email_confirm`); crea la cuenta sin pasar por el flujo de invitación, que es manual y no reproducible.
 12. **Mismo patrón de seed que SPEC 31**: migración en `supabase/migrations/` con comentario de cabecera, commiteada primero y aplicada con `apply_migration` (regla obligatoria del repo).
+13. **`loginAsDemo` redirige a `/staff`, no a `/`**: la spec original decía `redirect("/")` y que el proxy lo llevara al panel por rol, pero esa rebote desincronizaba el history del App Router (URL en `/` con el árbol de `/staff`; ver hallazgos). Como la cuenta demo es staff por diseño (decisión 2), el redirect directo es equivalente y determinista.
+14. **Logout como server action** (`app/_actions/auth.ts` → `logoutToLanding()`): `router.push("/")` después de `signOut()` reaprovechaba el redirect `/` → panel que el router cacheó durante el login y el usuario quedaba en el panel con la sesión cerrada. `redirect()` desde el servidor sí resuelve `/` de verdad (con la sesión ya borrada, la landing estática). Evita además el warning de `@next/next/no-location-assign-relative-destination` que deja `window.location.assign("/")`.
+15. **Nombre de guardería por sesión**: `fetchDaycareDisplayName()` lee `daycares.name` con RLS en cada render de feed/sidebar; ante un error se muestra el fallback "Guardería" en vez de romper el panel (dato de display, no de negocio).
 
 ## Riesgos
 
@@ -108,8 +111,8 @@ Convención de paths de foto: `demo/<post-id>/<n>.jpg` dentro del bucket `post-p
 
 ## Hallazgos fuera de alcance (no bloquean)
 
-- **Marca "Sala Soles" hardcodeada en la UI**: el feed (`GUARDERÍA · SALA SOLES`), la sidebar (`Huellitas / Sala Soles`), la landing y el login muestran el nombre real de la guardería aunque la sesión sea la demo (la DB sí tiene "Guardería Demo"). Origen: `app/_data/feed.ts` (`room` const), `app/page.tsx`, `app/_components/login-form.tsx`, `app/layout.tsx`. Hacerlo dinámico exige traer `daycares.name` por sesión — queda para una spec de branding.
-- **Logout lleva a `/login`, no a `/`**: comportamiento preexistente del `handleLogout` del sidebar; el criterio 7 quedó sin marcar por este detalle.
+- **Marca "Sala Soles" hardcodeada en la UI — parcialmente resuelto**: el feed (`GUARDERÍA · …`) y el subtítulo de la sidebar ya traen `daycares.name` por sesión (`fetchDaycareDisplayName` + `daycareShortName` en `app/_data/daycare.ts`, acotado por RLS): la sesión demo ve "Guardería Demo" y la real "Guardería Sala Soles". Quedan estáticos la landing (`app/page.tsx`), el login (`app/_components/login-form.tsx`) y el metadata de `app/layout.tsx`: son páginas públicas de la guardería real, no de la sesión — queda para una spec de branding.
+- **`redirect("/")` desde una server action + redirect del proxy desincroniza el history**: con `loginAsDemo()` haciendo `redirect("/")`, el cliente aplicaba el árbol de `/staff` pero la URL quedaba en `/` (ningún request posterior). Se resolvió redirigiendo directo a `/staff` (decisión 13); es un comportamiento de Next 16 + `proxy` no documentado.
 
 ## What is **not** in this spec
 

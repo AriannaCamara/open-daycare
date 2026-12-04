@@ -65,7 +65,7 @@ const PUBLIC_PATHS = ["/login", "/activate-account"];
 - [x] Con credenciales incorrectas se muestra "Email o contraseña incorrectos." y no navega.
 - [x] El botón "Iniciar sesión" queda deshabilitado mientras se envía.
 - [x] Con sesión, abrir `/login` redirige a `/`.
-- [x] "Cerrar sesión" en la sidebar borra la sesión, queda en `/login` y `/` vuelve a redirigir a `/login`.
+- [x] "Cerrar sesión" en la sidebar borra la sesión y lleva a `/` (landing pública, sin sesión). — actualizado por SPEC 33: el logout ahora termina en la landing vía `logoutToLanding()`; el comportamiento anterior (`/login`) quedó obsoleto.
 - [x] El logout funciona desde `/`, `/kids` y `/kids/[id]`.
 - [x] `/activate-account` sigue sin crear ninguna cuenta (maqueta).
 - [x] El nombre/initial del usuario en la sidebar sigue siendo el mock `sessionUser`.

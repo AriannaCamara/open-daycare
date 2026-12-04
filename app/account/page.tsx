@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { AccountView } from "@/app/_components/account-view";
 import { PanelSidebar } from "@/app/_components/panel-sidebar";
-import { room } from "@/app/_data/feed";
 import { fetchFamilyChildren, type FamilyChild } from "@/app/_data/family-children";
 import {
   fetchSessionUser,
@@ -73,7 +72,7 @@ async function Account() {
 
   return (
     <>
-      <PanelSidebar panel={panel} room={panel === "staff" ? room : undefined} />
+      <PanelSidebar panel={panel} />
       <AccountView
         panel={panel}
         name={session.fullName ?? ""}

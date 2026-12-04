@@ -121,12 +121,9 @@ export interface RoomOption {
   name: string;
 }
 
-// Lo único que la sidebar necesita del cuarto: sin contadores mock.
-export interface SidebarRoom {
-  roomName: string;
-}
-
-export interface RoomSummary extends SidebarRoom {
+// Cabecera del feed: nombre de la guardería (por sesión) + contadores reales.
+export interface RoomSummary {
+  daycareName: string;
   childCount: number;
   dateLabel: string;
 }
@@ -166,6 +163,3 @@ export async function fetchFeedSummary(
   return { childCount: count ?? 0, dateLabel: formatTodayLabel() };
 }
 
-export const room: SidebarRoom = {
-  roomName: "Sala Soles",
-};

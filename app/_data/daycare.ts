@@ -41,6 +41,28 @@ interface TeamRow {
 
 const FALLBACK_NAME = "Guardería";
 
+// Nombre de la guardería de la sesión. RLS (daycares_select_member) acota la
+// lectura a la propia daycare, así que el demo ve "Guardería Demo" y el staff
+// real ve el suyo. Es dato de display: ante un error se muestra el fallback
+// en vez de romper el panel.
+export async function fetchDaycareDisplayName(
+  supabase: SupabaseClient,
+): Promise<string> {
+  const { data, error } = await supabase
+    .from("daycares")
+    .select("name")
+    .maybeSingle();
+
+  if (error) return FALLBACK_NAME;
+  return data?.name ?? FALLBACK_NAME;
+}
+
+// "Guardería Sala Soles" → "Sala Soles": el eyebrow del feed ya dice
+// "GUARDERÍA ·", no se repite la palabra. Sin el prefijo → nombre completo.
+export function daycareShortName(name: string): string {
+  return name.replace(/^guardería\s*/i, "").trim() || name;
+}
+
 function toTeamMember(row: TeamRow): TeamMember {
   return {
     id: row.id,
