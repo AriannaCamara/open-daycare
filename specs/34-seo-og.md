@@ -1,6 +1,6 @@
 # SPEC 34 — SEO on-page + OG image
 
-> **Estado:** Implementado
+> **Estado:** Aprobado
 > **Depende de:** SPEC 31 (landing en `/`), SPEC 32 (deploy en Vercel), SPEC 33 (modo demo)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Que las URLs del proyecto se vean bien al compartirlas en redes o al indexarlas: tags OG/Twitter con imagen propia, títulos por ruta, `robots.txt`, `sitemap.xml` y `noindex` en las rutas autenticadas.
