@@ -1,6 +1,6 @@
 # SPEC 34 — SEO on-page + OG image
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 31 (landing en `/`), SPEC 32 (deploy en Vercel), SPEC 33 (modo demo)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Que las URLs del proyecto se vean bien al compartirlas en redes o al indexarlas: tags OG/Twitter con imagen propia, títulos por ruta, `robots.txt`, `sitemap.xml` y `noindex` en las rutas autenticadas.
@@ -39,15 +39,15 @@ SPEC 31 dejó una landing pública y SPEC 32 la publicó, pero SPEC 31/32 dejaro
 
 ## Criterios de aceptación
 
-- [ ] `GET /` devuelve `metadataBase` absoluto, `og:title`, `og:description`, `og:image` y `twitter:card`.
-- [ ] El `<title>` de `/` es `Huellitas · Guardería Sala Soles` y el de `/login` es `Iniciar sesión · Huellitas` (la marca no se repite).
-- [ ] `GET /opengraph-image` devuelve `200` con `content-type: image/png` y dimensiones 1200×630.
-- [ ] `GET /robots.txt` permite `/` y deniega `/staff`, `/family`, `/account`, `/posts`, `/activate-account` y `/reset-password`.
-- [ ] `GET /sitemap.xml` incluye `/` y `/login`.
-- [ ] `GET /staff` (con sesión) incluye `<meta name="robots" content="noindex">`; `/account` y `/posts/<id>` también.
-- [ ] Cada ruta del panel responde con su propio `<title>` ("Feed", "Niños", "Avisos", "Mi cuenta", "Publicación").
-- [ ] El botón "Ver demo" de la landing y el flujo de logout siguen funcionando (sin regresiones de SPEC 33).
-- [ ] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas en `.playwright-mcp/`.
+- [x] `GET /` devuelve `metadataBase` absoluto, `og:title`, `og:description`, `og:image` y `twitter:card`.
+- [x] El `<title>` de `/` es `Huellitas · Guardería Sala Soles` y el de `/login` es `Iniciar sesión · Huellitas` (la marca no se repite).
+- [x] `GET /opengraph-image` devuelve `200` con `content-type: image/png` y dimensiones 1200×630.
+- [x] `GET /robots.txt` permite `/` y deniega `/staff`, `/family`, `/account`, `/posts`, `/activate-account` y `/reset-password`.
+- [x] `GET /sitemap.xml` incluye `/` y `/login`.
+- [x] `GET /staff` (con sesión) incluye `<meta name="robots" content="noindex">`; `/account` y `/posts/<id>` también.
+- [x] Cada ruta del panel responde con su propio `<title>` ("Feed", "Niños", "Avisos", "Mi cuenta", "Publicación").
+- [x] El botón "Ver demo" de la landing y el flujo de logout siguen funcionando (sin regresiones de SPEC 33).
+- [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas en `.playwright-mcp/`.
 
 ## Decisiones tomadas y descartadas
 
