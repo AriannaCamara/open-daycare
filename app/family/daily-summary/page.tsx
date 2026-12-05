@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import {
@@ -8,6 +9,8 @@ import { getDailyMoments, getDailySummary } from "@/app/_data/daily-summary";
 import { fetchFamilyChildren } from "@/app/_data/family-children";
 import { fetchSessionUser } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Resumen del día" };
 
 function DailySummaryFallback() {
   return (

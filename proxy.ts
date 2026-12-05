@@ -8,9 +8,10 @@ export const config = {
     /*
      * Se ejecuta en todas las rutas excepto recursos estáticos:
      * - _next/static, _next/image
-     * - favicon.ico y metadatos
+     * - favicon.ico y metadatos (incluida la OG image, que debe responder
+     *   200 sin sesión: SPEC 34)
      * - imágenes directas de /public
      */
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|opengraph-image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

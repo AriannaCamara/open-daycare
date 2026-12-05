@@ -16,9 +16,24 @@ const nunito = Nunito({
   style: ["normal", "italic"],
 });
 
+// Misma base que usan los links de invitación y de recuperación (SPEC 34).
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: BRAND_NAME,
+  metadataBase: new URL(appUrl),
+  title: {
+    default: `${BRAND_NAME} · Guardería Sala Soles`,
+    template: `%s · ${BRAND_NAME}`,
+  },
   description: "Guardería · Sala Soles",
+  openGraph: {
+    type: "website",
+    siteName: BRAND_NAME,
+    locale: "es_ES",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

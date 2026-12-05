@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -10,6 +11,11 @@ import {
   roleLabel,
 } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = {
+  title: "Mi cuenta",
+  robots: { index: false },
+};
 
 function AccountFallback() {
   return (

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { BRAND_NAME } from "@/app/_components/brand";
 import { ResetPasswordForm } from "@/app/_components/reset-password-form";
 
+// Sin la marca: el template del layout ya la agrega ("%s · Huellitas").
 export const metadata: Metadata = {
-  title: `Recuperar contraseña · ${BRAND_NAME}`,
+  title: "Recuperar contraseña",
 };
 
 export default function ResetPasswordPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -9,6 +10,8 @@ import {
   isStaffRole,
 } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Publicación" };
 
 // Shell del detalle: la ruta vive fuera de /staff y /family, así que la
 // página arma su propio layout (sidebar + main) según el rol de la sesión.

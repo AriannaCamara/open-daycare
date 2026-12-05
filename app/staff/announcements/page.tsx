@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { AnnouncementsView } from "@/app/_components/announcements-view";
 import { fetchAnnouncements } from "@/app/_data/announcements";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Avisos" };
 
 const PAGE_SIZE = 20;
 

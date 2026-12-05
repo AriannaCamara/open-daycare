@@ -5,9 +5,13 @@ import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
 
 // Landing pública en "/" (SPEC 31): server component estático, sin fetch.
 export const metadata: Metadata = {
-  title: `${BRAND_NAME} · Guardería Sala Soles`,
+  // `absolute` evita que el template "%s · Huellitas" duplique la marca.
+  title: { absolute: `${BRAND_NAME} · Guardería Sala Soles` },
   description:
     "Publicá momentos, gestioná las salas y mantené a las familias cerca, desde un solo lugar.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const HERO_CTA_CLASSES =
