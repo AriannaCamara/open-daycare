@@ -1,24 +1,31 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Sidebar } from "@/app/_components/sidebar";
+import { fetchDaycareDisplayName } from "@/app/_data/daycare";
 import { fetchSessionUser, toSidebarUser } from "@/app/_data/session";
-import type { SidebarRoom } from "@/app/_data/feed";
 import { createClient } from "@/utils/supabase/server";
 
 interface PanelSidebarProps {
   panel: "staff" | "family";
-  // Subtítulo del panel staff; el panel familia muestra "Familia".
-  room?: SidebarRoom;
 }
 
-async function SidebarWithSession({ panel, room }: PanelSidebarProps) {
+async function SidebarWithSession({ panel }: PanelSidebarProps) {
   // Excluye el fetch de sesión del prerender estático (cacheComponents).
   await connection();
 
   const supabase = await createClient();
   const session = await fetchSessionUser(supabase);
+  // RLS acota la lectura a la propia daycare: el demo ve "Guardería Demo".
+  const daycareName =
+    panel === "staff" ? await fetchDaycareDisplayName(supabase) : undefined;
 
-  return <Sidebar user={toSidebarUser(session)} panel={panel} room={room} />;
+  return (
+    <Sidebar
+      user={toSidebarUser(session)}
+      panel={panel}
+      daycareName={daycareName}
+    />
+  );
 }
 
 // Shell del panel: sidebar con sesión + children (la página renderiza su <main>).

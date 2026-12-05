@@ -13,12 +13,13 @@ import {
   updateComment,
   type ActionResult,
 } from "@/app/_actions/engagement";
+import { daycareShortName } from "@/app/_data/daycare";
 import type { PillChild, Post, RoomOption, RoomSummary } from "@/app/_data/feed";
 import type { SidebarUser } from "@/app/_data/session";
 
 interface FeedViewProps {
   user: SidebarUser;
-  room: RoomSummary;
+  summary: RoomSummary;
   initialPosts: Post[];
   canPublish: boolean;
   childPills: PillChild[];
@@ -45,7 +46,7 @@ function CameraIcon() {
 
 export function FeedView({
   user,
-  room,
+  summary,
   initialPosts,
   canPublish,
   childPills,
@@ -122,14 +123,14 @@ export function FeedView({
         <div className="mx-auto w-full max-w-[760px] px-10 pb-20 pt-[34px]">
           <div className="mb-6">
             <div className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-accent">
-              GUARDERÍA · {room.roomName.toUpperCase()}
+              GUARDERÍA · {daycareShortName(summary.daycareName).toUpperCase()}
             </div>
             <h1 className="m-0 font-display text-[30px] font-semibold text-ink">
               Buenas, {user.name.split(" ")[0]}
             </h1>
             <p className="mt-[5px] text-[14.5px] text-muted">
-              {room.childCount} {room.childCount === 1 ? "niño" : "niños"} ·{" "}
-              {room.dateLabel}
+              {summary.childCount} {summary.childCount === 1 ? "niño" : "niños"} ·{" "}
+              {summary.dateLabel}
             </p>
           </div>
 

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { PanelSidebar } from "@/app/_components/panel-sidebar";
 import { PostDetailView } from "@/app/_components/post-detail-view";
-import { room } from "@/app/_data/feed";
 import { fetchPostById } from "@/app/_data/posts";
 import {
   fetchSessionUser,
@@ -62,7 +61,7 @@ async function PostDetail({ params }: Pick<PageProps<"/posts/[id]">, "params">) 
 
   return (
     <>
-      <PanelSidebar panel={panel} room={panel === "staff" ? room : undefined} />
+      <PanelSidebar panel={panel} />
       {post ? (
         <PostDetailView
           post={post}

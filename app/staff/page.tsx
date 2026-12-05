@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { FeedView } from "@/app/_components/feed-view";
-import { fetchFeedSummary, room } from "@/app/_data/feed";
+import { fetchDaycareDisplayName } from "@/app/_data/daycare";
+import { fetchFeedSummary } from "@/app/_data/feed";
 import {
   fetchPostOptions,
   fetchPosts,
@@ -36,18 +37,19 @@ async function FeedWithSession() {
 
   // Opciones del modal (pills + salas) solo para staff: el feed de familias es
   // de solo lectura.
-  const [summary, initialPosts, options] = await Promise.all([
+  const [summary, initialPosts, options, daycareName] = await Promise.all([
     fetchFeedSummary(supabase),
     fetchPosts(supabase, session?.id ?? ""),
     canPublish
       ? fetchPostOptions(supabase)
       : Promise.resolve({ children: [], rooms: [] } satisfies PostOptions),
+    fetchDaycareDisplayName(supabase),
   ]);
 
   return (
     <FeedView
       user={toSidebarUser(session)}
-      room={{ ...room, ...summary }}
+      summary={{ daycareName, ...summary }}
       initialPosts={initialPosts}
       canPublish={canPublish}
       childPills={options.children}

@@ -58,7 +58,7 @@ Sin cambios de schema.
 - [x] Un `parent` sin hijos no ve la sección Mis hijos.
 - [x] Cambiar contraseña con contraseñas distintas o menores a 6 chars muestra error inline y no cambia nada.
 - [x] Cambiar contraseña con datos válidos actualiza la contraseña (verificado con logout + login).
-- [x] Cerrar sesión lleva a `/login`.
+- [x] Cerrar sesión lleva a `/` (landing pública, sin sesión). — actualizado por SPEC 33 (logout → landing vía `logoutToLanding()`).
 - [x] La vista se ve correcta en 1440, 768 y 375 px (capturas en `.playwright-mcp/`).
 - [x] `npm run lint` y `npx tsc --noEmit` sin errores.
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { loginAsDemo } from "@/app/_actions/demo";
 import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
 
 // Landing pública en "/" (SPEC 31): server component estático, sin fetch.
@@ -86,6 +87,16 @@ export default function HomePage() {
               <Link href="/login" className={HERO_CTA_CLASSES}>
                 Iniciar sesión
               </Link>
+              {/* SPEC 33: server action, sin JS de cliente ni credenciales
+                  en el bundle. */}
+              <form action={loginAsDemo}>
+                <button
+                  type="submit"
+                  className="cursor-pointer rounded-[15px] border border-white/70 bg-white/10 px-7 py-[13px] text-[16px] font-extrabold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Ver demo
+                </button>
+              </form>
               <span className="text-[14px] text-white/90">
                 🌿 Guardería Sala Soles
               </span>
