@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { DaycareInfo } from "@/app/_components/daycare-info";
 import { fetchDaycareInfo } from "@/app/_data/daycare";
 import { fetchSessionUser } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "La guardería" };
 
 function DaycareFallback() {
   return (

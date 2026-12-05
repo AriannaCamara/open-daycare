@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { FeedView } from "@/app/_components/feed-view";
@@ -14,6 +15,8 @@ import {
   toSidebarUser,
 } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Feed" };
 
 function FeedFallback() {
   return (

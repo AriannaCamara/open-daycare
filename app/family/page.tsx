@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { FamilyFeedView } from "@/app/_components/family-feed-view";
@@ -6,6 +7,8 @@ import { fetchFeedSummary } from "@/app/_data/feed";
 import { fetchPosts } from "@/app/_data/posts";
 import { fetchSessionUser, toSidebarUser } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Feed" };
 
 // Mismo esqueleto que la vista familiar: cabecera + pills + tarjeta.
 function FeedFallback() {

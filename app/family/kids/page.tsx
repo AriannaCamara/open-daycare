@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { KidCard } from "@/app/_components/kid-card";
 import { fetchFamilyChildren } from "@/app/_data/family-children";
 import { fetchSessionUser } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Mis hijos" };
 
 function KidsFallback() {
   return (
