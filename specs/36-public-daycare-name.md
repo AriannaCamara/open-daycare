@@ -1,6 +1,6 @@
 # SPEC 36 — Nombre de guardería configurable en páginas públicas
 
-> **Estado:** Draft
+> **Estado:** Aprobado
 > **Depende de:** SPEC 22 (rebrand Huellitas, `BRAND_NAME` en `brand.tsx`), SPEC 31 (landing), SPEC 34 (OG image), SPEC 35 (títulos por ruta)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Que las 4 superficies públicas dejen de tener hardcodeado "Guardería Sala Soles" y muestren un nombre configurable por env var, con fallback "Guardería Huellitas".
