@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { ActivateAccountForm } from "@/app/_components/activate-account-form";
+
+export const metadata: Metadata = { title: "Activar cuenta" };
 
 export type ActivationInvitation = {
   id: string;

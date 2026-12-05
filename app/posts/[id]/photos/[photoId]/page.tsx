@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -5,6 +6,8 @@ import { PhotoViewer } from "@/app/_components/photo-viewer";
 import { fetchPostById } from "@/app/_data/posts";
 import { fetchSessionUser } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Foto" };
 
 // Fallback de Suspense en tono del visor (fondo oscuro) para no parpadear claro.
 function ViewerFallback() {

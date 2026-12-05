@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -7,6 +8,8 @@ import { CareBlock } from "@/app/_components/child-profile-blocks";
 import { ChildNotes } from "@/app/_components/child-notes";
 import { fetchChildFullProfile } from "@/app/_data/family-children";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Mi hijo" };
 
 function ArrowLeftIcon() {
   return (

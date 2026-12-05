@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -9,6 +10,8 @@ import { fetchStaffChildProfile } from "@/app/_data/family-children";
 import { fetchChildParents } from "@/app/_data/parents";
 import { fetchSessionUser, isStaffRole } from "@/app/_data/session";
 import { createClient } from "@/utils/supabase/server";
+
+export const metadata: Metadata = { title: "Niño" };
 
 function ArrowLeftIcon() {
   return (
