@@ -1,6 +1,6 @@
 # SPEC 35 — Título de página en todas las rutas
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 34 (SEO on-page + OG image)
 > **Fecha:** 2026-12-05
 > **Objetivo:** Que las 4 rutas que hoy responden con el título default (`Huellitas · Guardería Sala Soles`) tengan un título propio, y que las otras 12 rutas verifiquen que siguen con el suyo.
@@ -62,14 +62,14 @@ Este spec no introduce datos nuevos ni cambia tablas. Solo agrega `export const 
 
 ## Criterios de aceptación
 
-- [ ] `/staff/kids/<id>` responde `<title>Niño · Huellitas</title>`.
-- [ ] `/family/kids/<id>` responde `<title>Mi hijo · Huellitas</title>`.
-- [ ] `/posts/<id>/photos/<photoId>` responde `<title>Foto · Huellitas</title>`.
-- [ ] `/activate-account` responde `<title>Activar cuenta · Huellitas</title>`.
-- [ ] La marca "Huellitas" aparece exactamente una vez en el `<title>` de cada una (la agrega el template).
-- [ ] Las 12 rutas con título propio desde SPEC 34 siguen respondiendo su título sin cambios.
-- [ ] Las 3 rutas de detalle siguen con `<meta name="robots" content="noindex">` (heredado, sin regresiones).
-- [ ] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas en `.playwright-mcp/`.
+- [x] `/staff/kids/<id>` responde `<title>Niño · Huellitas</title>`.
+- [x] `/family/kids/<id>` responde `<title>Mi hijo · Huellitas</title>`.
+- [x] `/posts/<id>/photos/<photoId>` responde `<title>Foto · Huellitas</title>`.
+- [x] `/activate-account` responde `<title>Activar cuenta · Huellitas</title>`.
+- [x] La marca "Huellitas" aparece exactamente una vez en el `<title>` de cada una (la agrega el template).
+- [x] Las 12 rutas con título propio desde SPEC 34 siguen respondiendo su título sin cambios.
+- [x] Las 3 rutas de detalle siguen con `<meta name="robots" content="noindex">` (heredado, sin regresiones).
+- [x] `npm run lint` y `npx tsc --noEmit` sin errores; `npm run build` compila; capturas en `.playwright-mcp/`.
 
 ## Decisiones tomadas y descartadas
 
