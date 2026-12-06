@@ -1,6 +1,6 @@
 # SPEC 38 — README de portafolio
 
-> **Estado:** Draft
+> **Estado:** Aprobadp
 > **Depende de:** SPEC 31 (landing page), SPEC 33 (demo mode), SPEC 34 (SEO/OG)
 > **Fecha:** 2026-12-06
 > **Objetivo:** Reescribir `README.md` en inglés como vitrina de portafolio (demo, features por rol, stack, capturas), moviendo la documentación interna a `docs/` y agregando badges y licencia MIT.
