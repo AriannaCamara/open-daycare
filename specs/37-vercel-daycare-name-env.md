@@ -1,6 +1,6 @@
 # SPEC 37 — Env var de nombre de guardería en Vercel (producción)
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 36 (nombre configurable con fallback), SPEC 32 (deploy en Vercel)
 > **Fecha:** 2026-12-06
 > **Objetivo:** Crear `NEXT_PUBLIC_DAYCARE_NAME=Guardería Sala Soles` en Vercel para los entornos Production y Preview, y verificar con capturas que producción deje de mostrar el fallback.
@@ -40,14 +40,14 @@ Este spec no introduce datos nuevos ni cambia tablas ni archivos del repo. Es co
 
 ## Criterios de aceptación
 
-- [ ] `NEXT_PUBLIC_DAYCARE_NAME=Guardería Sala Soles` existe en Vercel con entornos Production y Preview asignados.
-- [ ] Producción redeployada: `https://open-daycare-three.vercel.app/` muestra "Guardería Sala Soles" en título, pill del hero y footer.
-- [ ] `/login` en producción muestra el pill `🌿 Guardería Sala Soles`.
-- [ ] `/opengraph-image` en producción muestra `Guardería · Sala Soles` (sin repetir la palabra, patrón `daycareShortName`).
-- [ ] Ninguna de las 4 superficies muestra "Guardería Huellitas" en producción.
-- [ ] Al menos un deployment de Preview muestra "Guardería Sala Soles" tras redeploy.
-- [ ] Capturas de landing, login y OG de producción en `.playwright-mcp/` (prefijo `37-`).
-- [ ] Ninguna otra variable de entorno de Vercel fue modificada o eliminada.
+- [x] `NEXT_PUBLIC_DAYCARE_NAME=Guardería Sala Soles` existe en Vercel con entornos Production y Preview asignados.
+- [x] Producción redeployada: `https://open-daycare-three.vercel.app/` muestra "Guardería Sala Soles" en título, pill del hero y footer.
+- [x] `/login` en producción muestra el pill `🌿 Guardería Sala Soles`.
+- [x] `/opengraph-image` en producción muestra `Guardería · Sala Soles` (sin repetir la palabra, patrón `daycareShortName`).
+- [x] Ninguna de las 4 superficies muestra "Guardería Huellitas" en producción.
+- [x] Al menos un deployment de Preview muestra "Guardería Sala Soles" tras redeploy.
+- [x] Capturas de landing, login y OG de producción en `.playwright-mcp/` (prefijo `37-`).
+- [x] Ninguna otra variable de entorno de Vercel fue modificada o eliminada.
 
 ## Decisiones tomadas y descartadas
 
@@ -61,6 +61,8 @@ Este spec no introduce datos nuevos ni cambia tablas ni archivos del repo. Es co
 
 4. **Spec separada de SPEC 36**: la spec 36 es código (cerrada y mergeada); esto es configuración externa de plataforma, mismo criterio "configuración, no de código" de SPEC 32. No se reabre 36.
 5. **Valor literal `Guardería Sala Soles`**: es el valor actual de producción que SPEC 36 preservó (decisión 3 de esa spec: en producción se define la env var y el título vuelve al nombre real).
+6. **CLI en lugar de dashboard (autorizado por el usuario)**: aunque la decisión 1 pide dashboard, el usuario pidió ejecutarlo con la CLI. Se usó `vercel env add NEXT_PUBLIC_DAYCARE_NAME "production,preview" --value "Guardería Sala Soles" --no-sensitive`; resultado equivalente (misma variable, mismos entornos, tipo Config).
+7. **Verificación de Preview con Protection Bypass**: los previews tienen Vercel Authentication activa (302 → login), por lo que la comprobación se hizo leyendo el HTML servido con el header `x-vercel-protection-bypass` (secret temporal del usuario, ya borrado en local) en lugar de una captura; el plan permite "captura o verificación anotada".
 
 ## Riesgos
 
