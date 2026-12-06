@@ -1,6 +1,6 @@
 # SPEC 37 — Env var de nombre de guardería en Vercel (producción)
 
-> **Estado:** Implementado
+> **Estado:** Finalizado
 > **Depende de:** SPEC 36 (nombre configurable con fallback), SPEC 32 (deploy en Vercel)
 > **Fecha:** 2026-12-06
 > **Objetivo:** Crear `NEXT_PUBLIC_DAYCARE_NAME=Guardería Sala Soles` en Vercel para los entornos Production y Preview, y verificar con capturas que producción deje de mostrar el fallback.
