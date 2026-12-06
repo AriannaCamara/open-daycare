@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
-import { BRAND_NAME } from "@/app/_components/brand";
+import { BRAND_NAME, DAYCARE_NAME } from "@/app/_components/brand";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -22,10 +22,10 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    default: `${BRAND_NAME} · Guardería Sala Soles`,
+    default: `${BRAND_NAME} · ${DAYCARE_NAME}`,
     template: `%s · ${BRAND_NAME}`,
   },
-  description: "Guardería · Sala Soles",
+  description: DAYCARE_NAME,
   openGraph: {
     type: "website",
     siteName: BRAND_NAME,
