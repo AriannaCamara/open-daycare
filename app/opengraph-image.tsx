@@ -1,9 +1,10 @@
 import { ImageResponse } from "next/og";
-import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
+import { BRAND_NAME, DAYCARE_NAME, PawIcon } from "@/app/_components/brand";
+import { daycareShortName } from "@/app/_data/daycare";
 
 // OG image de la app (SPEC 34): se genera en build, sin fetch de fuentes
 // externas (next/og trae su Geist por defecto).
-export const alt = `${BRAND_NAME} · Guardería Sala Soles`;
+export const alt = `${BRAND_NAME} · ${DAYCARE_NAME}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +50,7 @@ export default function OpengraphImage() {
             compartido con su familia.
           </span>
           <span style={{ fontSize: 26, color: "rgba(255, 255, 255, 0.92)" }}>
-            Guardería · Sala Soles
+            Guardería · {daycareShortName(DAYCARE_NAME)}
           </span>
         </div>
       </div>

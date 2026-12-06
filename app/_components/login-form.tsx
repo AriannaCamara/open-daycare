@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import type { AuthError } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
 import { requestPasswordReset } from "@/app/_actions/password-reset";
-import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
+import { BRAND_NAME, DAYCARE_NAME, PawIcon } from "@/app/_components/brand";
 
 type LoginValues = { email: string; password: string };
 type FieldErrors<K extends string> = Partial<Record<K, string>>;
@@ -140,7 +140,7 @@ export function LoginForm() {
         </div>
 
         <div className="relative text-[14px] text-white/90">
-          🌿 Guardería Sala Soles
+          🌿 {DAYCARE_NAME}
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 # SPEC 33 — Modo demo público
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 09 (auth y protección de rutas), SPEC 16 (publicación de posts de staff), SPEC 31 (landing en `/`)
 > **Fecha:** 2026-12-02
 > **Objetivo:** Agregar un botón "Ver demo" en la landing que inicia sesión con una cuenta staff demo para que un revisor explore la app poblada sin credenciales propias.

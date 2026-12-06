@@ -3,6 +3,10 @@
 
 export const BRAND_NAME = "Huellitas";
 
+// Nombre público de la guardería en las páginas sin sesión (SPEC 36).
+export const DAYCARE_NAME =
+  process.env.NEXT_PUBLIC_DAYCARE_NAME ?? "Guardería Huellitas";
+
 export function PawIcon({ size = 21 }: { size?: number }) {
   return (
     <svg

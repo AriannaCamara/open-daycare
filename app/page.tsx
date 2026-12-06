@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loginAsDemo } from "@/app/_actions/demo";
-import { BRAND_NAME, PawIcon } from "@/app/_components/brand";
+import { BRAND_NAME, DAYCARE_NAME, PawIcon } from "@/app/_components/brand";
 
 // Landing pública en "/" (SPEC 31): server component estático, sin fetch.
 export const metadata: Metadata = {
   // `absolute` evita que el template "%s · Huellitas" duplique la marca.
-  title: { absolute: `${BRAND_NAME} · Guardería Sala Soles` },
+  title: { absolute: `${BRAND_NAME} · ${DAYCARE_NAME}` },
   description:
     "Publicá momentos, gestioná las salas y mantené a las familias cerca, desde un solo lugar.",
   alternates: {
@@ -102,7 +102,7 @@ export default function HomePage() {
                 </button>
               </form>
               <span className="text-[14px] text-white/90">
-                🌿 Guardería Sala Soles
+                🌿 {DAYCARE_NAME}
               </span>
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function HomePage() {
             {BRAND_NAME}
           </span>
           {/* Año fijo: `new Date()` rompe el prerender con cacheComponents. */}
-          <span>© 2026 {BRAND_NAME} · Guardería Sala Soles</span>
+          <span>© 2026 {BRAND_NAME} · {DAYCARE_NAME}</span>
         </div>
       </footer>
     </div>
