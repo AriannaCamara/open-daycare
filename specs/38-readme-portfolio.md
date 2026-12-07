@@ -1,6 +1,6 @@
 # SPEC 38 — README de portafolio
 
-> **Estado:** Aprobadp
+> **Estado:** Implementado
 > **Depende de:** SPEC 31 (landing page), SPEC 33 (demo mode), SPEC 34 (SEO/OG)
 > **Fecha:** 2026-12-06
 > **Objetivo:** Reescribir `README.md` en inglés como vitrina de portafolio (demo, features por rol, stack, capturas), moviendo la documentación interna a `docs/` y agregando badges y licencia MIT.
@@ -47,16 +47,16 @@ LICENSE                    # nuevo (MIT)
 
 ## Criterios de aceptación
 
-- [ ] `README.md` está en inglés y empieza con badges y el enlace a `https://open-daycare-three.vercel.app`.
-- [ ] Las credenciales demo (`demo@opendaycare.dev` / `DemoTest123!`) están visibles en la sección de demo del README.
-- [ ] `docs/screenshots/` contiene `landing.png`, `login.png`, `staff-feed.png` y `family-feed.png`, tomadas de producción.
-- [ ] El README muestra esas 4 capturas y todas las rutas de imagen resuelven a un archivo existente.
-- [ ] El README lista features separadas por rol (staff y family).
-- [ ] Las secciones internas (Supabase MCP/CLI, tokens, migraciones, estructura, reset del demo) viven en `docs/development.md` y el README enlaza a ese archivo.
-- [ ] Existe `LICENSE` con MIT y `Copyright (c) 2026 Arianna Cámara`.
-- [ ] Ningún enlace roto en `README.md` ni en `docs/development.md`.
-- [ ] No se modificó ningún archivo de código (`app/`, `components/`, `utils/`) ni specs anteriores.
-- [ ] `npm run lint` y `npx tsc --noEmit` siguen en verde.
+- [x] `README.md` está en inglés y empieza con badges y el enlace a `https://open-daycare-three.vercel.app`.
+- [x] Las credenciales demo (`demo@opendaycare.dev` / `DemoTest123!`) están visibles en la sección de demo del README.
+- [x] `docs/screenshots/` contiene `landing.png`, `login.png`, `staff-feed.png` y `family-feed.png`, tomadas de producción.
+- [x] El README muestra esas 4 capturas y todas las rutas de imagen resuelven a un archivo existente.
+- [x] El README lista features separadas por rol (staff y family).
+- [x] Las secciones internas (Supabase MCP/CLI, tokens, migraciones, estructura, reset del demo) viven en `docs/development.md` y el README enlaza a ese archivo.
+- [x] Existe `LICENSE` con MIT y `Copyright (c) 2026 Arianna Cámara`.
+- [x] Ningún enlace roto en `README.md` ni en `docs/development.md`.
+- [x] No se modificó ningún archivo de código (`app/`, `components/`, `utils/`) ni specs anteriores.
+- [x] `npm run lint` y `npx tsc --noEmit` siguen en verde.
 
 ## Decisiones tomadas y descartadas
 

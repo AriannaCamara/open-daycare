@@ -1,221 +1,109 @@
 # open-daycare
 
-App de guardería construida con **Next.js 16** (App Router) + **React 19**, TypeScript `strict`, Tailwind v4 y **Supabase** como backend (Auth, Base de datos, Storage).
+[![Deploy](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://open-daycare-three.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%7C%20DB%20%7C%20Storage-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
-## Requisitos previos
+**Huellitas** is a daycare management app that shares each child's day with their family in real time. Staff publish moments, photos and announcements from the rooms; parents follow along from a read-only family feed — no account juggling, no group chats.
 
-- **Node.js >= 20** (probado con Node 24) y **npm**
-- Cuenta en [Supabase](https://supabase.com) con acceso a la organización del proyecto
-- **Supabase CLI** (opcional, solo para migraciones/CLI local): `npm install -g supabase`
-- [OpenCode](https://opencode.ai) para trabajar con el agente y el MCP de Supabase
+## 🎮 Live demo
 
-## Levantar el proyecto
+**Try it here: https://open-daycare-three.vercel.app**
+
+No signup needed — the landing page has a **"Ver demo"** button, or log in directly with the demo credentials:
+
+| | |
+| --- | --- |
+| **Email** | `demo@opendaycare.dev` |
+| **Password** | `DemoTest123!` |
+
+The demo account is a **staff** login into a sandbox daycare ("Guardería Demo": 2 rooms, 5 children, seeded posts, photos, reactions and a daily summary). Writes are allowed, so explore freely — the data can be reset at any time.
+
+## 📸 Screenshots
+
+| Landing | Login |
+| --- | --- |
+| ![Landing page](docs/screenshots/landing.png) | ![Login page](docs/screenshots/login.png) |
+
+| Staff feed | Family feed |
+| --- | --- |
+| ![Staff feed](docs/screenshots/staff-feed.png) | ![Family feed](docs/screenshots/family-feed.png) |
+
+## ✨ Features
+
+### 👩‍🏫 Staff panel (`/staff`)
+
+| Feature | Description |
+| --- | --- |
+| Feed | Timeline of every post, filtered by room, with type badges (activity, milestone, meal, nap, mood, photo, announcement) |
+| Publish posts | Create posts for a whole room or a specific family, with photos, mood and audience |
+| Post management | Edit or delete your own posts, like and comment |
+| Kids list | Every enrolled child with room assignment and linked parents |
+| Child profile | Full profile: personal data, care notes, photos and published moments |
+| Announcements | General and room-scoped notices for families |
+| Daily summary | End-of-day recap per room (meals, naps, mood, highlights) |
+| Account | Staff profile and settings |
+
+### 👨‍👩‍👧 Family panel (`/family`)
+
+| Feature | Description |
+| --- | --- |
+| Feed | Follow your children's day: posts, photos, likes and comments |
+| Child filter | Switch between children or view all of them at once |
+| Daily summary | What happened today, summarized for parents |
+| My children | Profiles with personal data, care notes and growth info |
+| Daycare info | Center details and contact information |
+| Publish | Parents can publish their own moments for their children |
+| Account | Family profile and settings |
+
+### 🔐 Auth & roles
+
+- Email/password signup with **invitation-based activation** (staff invites parents per child)
+- Password recovery by email
+- Role-based routing: the proxy redirects `staff` to `/staff` and `parents` to `/family`
+- **Row Level Security** on every table: daycare-scoped, plus parent-child visibility for family users
+
+## 🛠 Tech stack
+
+- **Next.js 16** (App Router) + **React 19**, TypeScript `strict`
+- **Tailwind CSS v4** (theme in `app/globals.css`, no config file)
+- **Supabase** — Auth (cookie sessions via `@supabase/ssr`), Postgres with RLS, Storage (private photo bucket)
+- **Resend** for transactional emails (invitations, password recovery)
+- Deployed on **Vercel** (push to `master` deploys automatically)
+
+## 🚀 Quickstart
 
 ```bash
-# 1. Instalar dependencias
+# 1. Install dependencies
 npm install
 
-# 2. Crear el archivo de entorno local
-cp .env.local.example .env.local   # o crearlo a mano con las variables de abajo
+# 2. Create the local env file
+cp .env.local.example .env.local   # or fill in the values manually
 
-# 3. Levantar el servidor de desarrollo
+# 3. Start the dev server
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). La página se actualiza automáticamente al editar `app/page.tsx`.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Variables de entorno
-
-`.env.local` (gitignored):
-
-| Variable | Descripción |
-| --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase (`https://<project_ref>.supabase.co`) |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key (antes `anon`) del proyecto |
-| `NEXT_PUBLIC_APP_URL` | URL base de la app: `http://localhost:3000` en local y el dominio de producción en Vercel. La usan los links de invitación y el `redirectTo` de recuperación |
-| `RESEND_API_KEY` | API key de Resend para envío de emails |
-
-`.env` (gitignored, **nunca commitear**):
-
-| Variable | Descripción |
-| --- | --- |
-| `SUPABASE_DB_PASSWORD` | Password de la base de datos, requerida por comandos de la CLI que conectan a Postgres |
-
-> Cualquier variable `NEXT_PUBLIC_` es **pública** en el navegador: nunca pongas ahí claves `service_role` ni secretos.
-
-### Comandos útiles
+Required environment variables (`.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`.
 
 ```bash
-npm run dev        # servidor de desarrollo (Turbopack)
-npm run build      # build de producción
-npm start          # servir el build de producción
+npm run build      # production build
 npm run lint       # ESLint
 npx tsc --noEmit   # typecheck
 ```
 
-No hay test runner configurado; la verificación de UI se hace con Playwright MCP.
+## 📚 Documentation
 
-## Supabase: MCP y autenticación del equipo
+Internal documentation — Supabase MCP/CLI setup, environment variables, database migrations, folder structure, useful commands and demo reset — lives in **[docs/development.md](docs/development.md)**.
 
-El proyecto se conecta a Supabase de dos formas: desde la app (con las claves públicas de arriba) y desde el agente vía el **MCP de Supabase**.
+Specifications for every feature are in [`specs/`](specs/) (spec-driven workflow: `/spec` → approve → `/spec-impl` → `/spec-verify`).
 
-### 1. MCP de Supabase (OpenCode)
+## 📄 License
 
-El MCP remoto está configurado en la config **global** de OpenCode (`~/.config/opencode/opencode.json`), no en el `opencode.json` del repo. Cada integrante del equipo debe tenerlo en su propia config:
-
-```json
-{
-  "mcp": {
-    "supabase": {
-      "type": "remote",
-      "url": "https://mcp.supabase.com/mcp?project_ref=mkiubklmyoxxojdyxnbx&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching",
-      "enabled": true
-    }
-  }
-}
-```
-
-**Autenticación (una vez por persona):** el servidor hospedado usa OAuth en el navegador, no necesita token manual:
-
-```bash
-opencode mcp auth supabase    # abre el navegador para iniciar sesión en Supabase
-opencode mcp list             # verificar que el servidor esté autenticado
-```
-
-- Cada integrante inicia sesión con **su propia cuenta** de Supabase.
-- En el flujo hay que elegir la **organización que contiene el proyecto** `mkiubklmyoxxojdyxnbx`.
-- Los permisos dentro de la DB son los que cada persona tiene en Supabase (rol en la organización/proyecto): dar a cada quien el rol mínimo necesario.
-- Si el primer uso falla por 401, OpenCode también puede lanzar el flujo automáticamente; `opencode mcp auth supabase` lo fuerza.
-
-### 2. Supabase CLI (login del equipo)
-
-La CLI se usa para migraciones, `link`, deploy de funciones, etc. Cada integrante se autentica con su propia cuenta:
-
-```bash
-npm install -g supabase
-
-supabase login
-# abre el navegador; el token se guarda en el almacenamiento de credenciales
-# del sistema (o en ~/.supabase/access-token como respaldo)
-```
-
-Alternativas (recomendadas para CI o para tokens con permisos acotados):
-
-```bash
-# Token con scope creado en https://supabase.com/dashboard/account/tokens
-supabase login --token sbp_xxx...
-
-# O mediante variable de entorno (tiene prioridad sobre el token guardado)
-export SUPABASE_ACCESS_TOKEN="sbp_xxx..."
-```
-
-Luego, vincular el CLI al proyecto y verificar:
-
-```bash
-supabase link --project-ref mkiubklmyoxxojdyxnbx
-supabase whoami
-```
-
-> Los comandos que conectan a Postgres (`supabase db push`, `db pull`, …) necesitan además `SUPABASE_DB_PASSWORD`.
->
-> El token del CLI **también** autentica el MCP local (`npx -y @supabase/mcp-server-supabase`), que lee `SUPABASE_ACCESS_TOKEN` o el token guardado por `supabase login`. El flujo principal de este repo, sin embargo, es el MCP remoto con OAuth (sección anterior).
-
-### Reglas de seguridad
-
-- Nunca commitear `.env`, `.env.local` ni tokens (`sbp_...`).
-- Si un token se expone: revocarlo en [access tokens](https://supabase.com/dashboard/account/tokens) y reportarlo.
-- Toda tabla nueva expuesta al Data API lleva **RLS habilitado** antes de dar acceso a `anon`/`authenticated`.
-
-## Base de datos (migraciones)
-
-Todo cambio de schema vive en un archivo SQL versionado:
-
-1. Escribir la migración en `supabase/migrations/YYYYMMDDHHMMSS_nombre.sql`.
-2. Commitear el archivo (es la fuente de verdad).
-3. Aplicarla con el MCP de Supabase o la CLI (`supabase db push`).
-4. Verificar con queries de prueba y revisar los advisors de seguridad.
-
-Schema de referencia (aún no implementado por completo): `../07-DB-Schema/opendaycare-database-schema.md`.
-
-## Modo demo (SPEC 33)
-
-La landing tiene un botón **"Ver demo"** que inicia sesión con una cuenta staff de guardería demo (sandbox: escrituras permitidas, los datos se resetean a mano):
-
-- **Cuenta:** `demo@opendaycare.dev` / `DemoTest123!`
-- **Guardería:** "Guardería Demo" (UUID fijo `d3000000-…-d300`), 2 salas, 5 niños, 8 posts (los 7 tipos del enum + 2 anuncios), fotos, reacciones, comentarios y resumen del día.
-- La contraseña vive sólo en `app/_actions/demo.ts` (server action): no entra al bundle del cliente.
-
-**Fotos demo:** los placeholders están en `public/demo/`; para (re)subirlas al bucket privado `post-photos`:
-
-```bash
-node --env-file=.env.local scripts/upload-demo-photos.mjs
-```
-
-Hace login como el staff demo (sin service role) y verifica cada path con URL firmada.
-
-**Reset** (si un visitador ensucia los datos): `scripts/reset-demo.sql` borra todas las filas demo en orden de FK; después reaplicar la migración (es idempotente):
-
-```bash
-# 1. correr scripts/reset-demo.sql (dashboard SQL editor o MCP execute_sql)
-# 2. reaplicar supabase/migrations/20261202120000_seed_demo_mode.sql
-#    (sólo inserta filas faltantes: on conflict do nothing)
-```
-
-Los objetos de Storage no se borran con el reset; si hay fotos huérfanas de visitadores, limpiarlas desde el dashboard (Storage → `post-photos`).
-
-## Deploy (Vercel)
-
-Producción: **https://open-daycare-three.vercel.app** (proyecto `open-daycare`, team `ariannas-projects-ae480028`, `Vercel CLI 64.5.0`).
-
-**Cómo se publica:** el proyecto está conectado a GitHub (`AriannaCamara/open-daycare`, rama de producción `master`), así que **cada push a `master` despliega en producción solo**. Para publicar a mano desde la máquina local:
-
-```bash
-vercel --prod
-```
-
-**Variables de entorno:** viven en Vercel (Production y Preview), nunca en el repo.
-
-| Variable | Entornos | Notas |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Production, Preview | URL del proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Production, Preview | Publishable key |
-| `NEXT_PUBLIC_APP_URL` | Production, Preview | `https://open-daycare-three.vercel.app` |
-| `RESEND_API_KEY` | Production, Preview | server-side, email de invitación |
-
-- **No** lleva `SUPABASE_SERVICE_ROLE_KEY` ni `SUPABASE_DB_PASSWORD`: la app no los usa en runtime (sesión por cookies + RLS).
-- Antes de cada deploy conviene confirmar que `.env.local` (local) y las variables de Vercel apuntan al **mismo** proyecto Supabase: si difieren, el build de producción usa el de Vercel y el login falla en silencio.
-- Cualquier variable `NEXT_PUBLIC_` se inyecta en el bundle en tiempo de build: cambiarla en Vercel requiere **redesplegar**.
-
-**Para regenerar `.env.local`:**
-
-```bash
-cp .env.local.example .env.local          # y completar con los valores del equipo
-# o exportar los valores del proyecto desde Vercel:
-vercel env pull .env.local --environment production
-```
-
-**Configuración de Supabase Auth (una vez por dominio):** en el dashboard → Authentication → URL Configuration, dejar **Site URL** = dominio de producción y **Redirect URLs** = `<dominio>/reset-password` y `<dominio>/activate-account`, conservando `http://localhost:3000` para el desarrollo local.
-
-**Limitación del plan free de Resend (email de invitación):** el remitente es `onboarding@resend.dev` (dominio no verificado) y Resend **sólo acepta enviar a la dirección de prueba de la cuenta**; cualquier otro destino responde `422 validation_error` ("Invalid `to` field…"). Workaround: usar esa dirección de prueba para verificar el flujo en producción (el link llega con el dominio correcto) y, para destinos reales, verificar un dominio propio en Resend o subir de plan.
-
-## Estructura
-
-```
-app/                  # pantallas (App Router)
-references/pantallas/  # prototipos .dc.html — fuente de verdad del diseño
-references/screenshots/# capturas de esas pantallas
-supabase/migrations/  # migraciones SQL
-scripts/               # utilidades locales (upload/reset del modo demo)
-specs/                # especificaciones spec-driven (specs/NN-slug.md)
-.agents/skills/       # skills del agente (spec, spec-impl, supabase, …)
-utils/supabase/       # helpers del cliente Supabase (server/client/middleware)
-```
-
-Flujo de trabajo: `/spec` para crear especificaciones → aprobación → `/spec-impl` para implementar → `/spec-verify` para verificar criterios de aceptación.
-
-## Recursos
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Supabase Docs](https://supabase.com/docs)
-- [Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp)
-- [Supabase CLI Reference](https://supabase.com/docs/reference/cli)
+Licensed under the [MIT License](LICENSE) — Copyright (c) 2026 Arianna Cámara.
