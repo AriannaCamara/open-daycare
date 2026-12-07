@@ -1,6 +1,6 @@
 # SPEC 39 — CI con GitHub Actions
 
-> **Estado:** Draft
+> **Estado:** aprobado
 > **Depende de:** SPEC 38 (README de portafolio)
 > **Fecha:** 2026-12-07
 > **Objetivo:** Agregar un pipeline de CI con GitHub Actions que corra lint, typecheck y build en cada push a `master` y en cada pull request, y mostrar su estado como badge en el README.
