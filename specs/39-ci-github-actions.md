@@ -43,15 +43,15 @@ README.md                  # modificado (badge de CI arriba)
 
 ## Criterios de aceptación
 
-- [ ] Existe `.github/workflows/ci.yml` con `on.push.branches: [master]` y `on.pull_request`.
-- [ ] El workflow corre en este orden: `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`.
-- [ ] El workflow usa Node 20 y cache de npm (`actions/setup-node` con `cache: npm`).
-- [ ] El README muestra el badge de CI en la fila de badges, apuntando a la URL de actions del workflow en `master`.
-- [ ] El badge del README corresponde a un workflow que existe en el repo (no da 404).
+- [x] Existe `.github/workflows/ci.yml` con `on.push.branches: [master]` y `on.pull_request`.
+- [x] El workflow corre en este orden: `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+- [x] El workflow usa Node 20 y cache de npm (`actions/setup-node` con `cache: npm`).
+- [x] El README muestra el badge de CI en la fila de badges, apuntando a la URL de actions del workflow en `master`.
+- [x] El badge del README corresponde a un workflow que existe en el repo (no da 404).
 - [ ] Un PR con este cambio muestra el check del workflow en verde.
-- [ ] No se modificó `.github/workflows/opencode.yml`.
-- [ ] No se modificó ningún archivo de código de la app (`app/`, `components/`, `utils/`) ni specs anteriores.
-- [ ] `npm run lint` y `npx tsc --noEmit` siguen en verde.
+- [x] No se modificó `.github/workflows/opencode.yml`.
+- [x] No se modificó ningún archivo de código de la app (`app/`, `components/`, `utils/`) ni specs anteriores.
+- [x] `npm run lint` y `npx tsc --noEmit` siguen en verde.
 
 ## Decisiones tomadas y descartadas
 

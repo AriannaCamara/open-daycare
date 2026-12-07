@@ -1,5 +1,6 @@
 # open-daycare
 
+[![CI](https://github.com/AriannaCamara/open-daycare/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/AriannaCamara/open-daycare/actions/workflows/ci.yml)
 [![Deploy](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel&logoColor=white)](https://open-daycare-three.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
