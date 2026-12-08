@@ -15,6 +15,11 @@
 # testing
 /coverage
 
+# playwright (SPEC 41)
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
 # MCPs
 .playwright-mcp/*
 
