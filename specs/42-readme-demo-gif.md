@@ -1,6 +1,6 @@
 # SPEC 42 — GIF de demo en el README
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 41 (cuenta familia demo)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Agregar al README una sección "Demo en acción" con una grabación corta del flujo central (staff publica un momento → aparece en el feed de la familia), para que el portafolio se entienda sin leer una sola línea de texto.
@@ -32,6 +32,7 @@ El README ya tiene badges, screenshots estáticos y tablas de features, pero un 
 
 ```
 docs/screenshots/demo.gif (o demo.mp4)   # nuevo (≤3 MB)
+scripts/record-demo.mjs                  # nuevo (grabación reproducible con Playwright)
 README.md                                # modificado (sección nueva)
 docs/development.md                      # modificado (cómo regenerarlo)
 ```
@@ -39,7 +40,7 @@ docs/development.md                      # modificado (cómo regenerarlo)
 ## Plan de implementación
 
 1. Preparar la captura (build local + seed de la SPEC 41 aplicado). → La demo entra con ambas cuentas.
-2. Grabar el flujo completo a resolución 1280x720. → Video crudo obtenido.
+2. **`scripts/record-demo.mjs`**: script de grabación con Playwright (`context.recordVideo`, ventana limpia 1280x720) que recorre el flujo completo. Es el artefacto reproducible que el paso 4 documenta. → Video crudo obtenido.
 3. Recortar a los momentos clave y optimizar a ≤3 MB (GIF con paleta reducida o MP4 H.264). → Archivo <3 MB y <8 s.
 4. Agregar la sección al README + nota de regeneración en `docs/development.md`. → Se ve bien en GitHub.
 5. Verificación final: `npm run lint` y `npx tsc --noEmit` siguen en verde (el README no afecta).
@@ -47,9 +48,10 @@ docs/development.md                      # modificado (cómo regenerarlo)
 ## Criterios de aceptación
 
 - [ ] Existe `docs/screenshots/demo.gif` (o `.mp4`) de 5-8 s y ≤3 MB.
+- [ ] Existe `scripts/record-demo.mjs` y con un solo comando regenera el clip (grabación reproducible, no manual).
 - [ ] El clip muestra el flujo completo: publicación staff → visualización en el feed familiar.
 - [ ] El README tiene la sección "Demo en acción" con el embed y es visible en GitHub.
-- [ ] `docs/development.md` documenta cómo regenerar el clip.
+- [ ] `docs/development.md` documenta cómo regenerar el clip (comando de `scripts/record-demo.mjs`).
 - [ ] No contiene datos personales reales (solo la demo).
 - [ ] `npm run lint` y `npx tsc --noEmit` siguen en verde.
 
