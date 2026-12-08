@@ -1,6 +1,6 @@
 # SPEC 41 — E2E con Playwright
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 40 (tests unitarios), SPEC 39 (CI)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Agregar tests end-to-end con Playwright que recorran la app real (landing → login → feed staff → publicar → feed familia), correrlos en el CI y dejar la demo verificada de punta a punta.
@@ -70,19 +70,19 @@ AGENTS.md                        # modificado (sección Commands)
 
 ## Criterios de aceptación
 
-- [ ] Existe `playwright.config.ts`, `@playwright/test` está en `devDependencies` y `testDir` es `e2e/`.
-- [ ] `npm run test:e2e` levanta un build de producción vía `webServer` y termina en verde.
-- [ ] Test de landing: el botón "Ver demo" entra al panel staff con los posts del seed.
-- [ ] Test de protección de rutas: `/staff` sin sesión redirige a `/login`.
-- [ ] Test de login y logout con las credenciales demo.
-- [ ] Test staff: crea un post marcado `[e2e]`, aparece en el feed, lo borra y desaparece (sin residuo en la demo).
-- [ ] Test familia: login con `familia@opendaycare.dev` → `/family` muestra al hijo y sus posts, y la reacción se marca/desmarca.
-- [ ] La migración de la cuenta familia está en `supabase/migrations/`, commiteada y aplicada vía MCP (verificada con query de prueba).
-- [ ] `ci.yml` tiene el job `e2e` con upload del reporte solo en fallo, y el job `ci` original sigue con lint → typecheck → test → build.
-- [ ] `test-results/` y `playwright-report/` están en `.gitignore`.
-- [ ] `npm test` (unit), `npx tsc --noEmit` y `npm run lint` siguen en verde.
-- [ ] `AGENTS.md` ya no dice "No test runner is configured" y documenta `npm run test:e2e`.
-- [ ] No se modificó `.github/workflows/opencode.yml` ni la lógica de la app (los tests no tocan `app/` ni `components/`).
+- [x] Existe `playwright.config.ts`, `@playwright/test` está en `devDependencies` y `testDir` es `e2e/`.
+- [x] `npm run test:e2e` levanta un build de producción vía `webServer` y termina en verde.
+- [x] Test de landing: el botón "Ver demo" entra al panel staff con los posts del seed.
+- [x] Test de protección de rutas: `/staff` sin sesión redirige a `/login`.
+- [x] Test de login y logout con las credenciales demo.
+- [x] Test staff: crea un post marcado `[e2e]`, aparece en el feed, lo borra y desaparece (sin residuo en la demo).
+- [x] Test familia: login con `familia@opendaycare.dev` → `/family` muestra al hijo y sus posts, y la reacción se marca/desmarca.
+- [x] La migración de la cuenta familia está en `supabase/migrations/`, commiteada y aplicada vía MCP (verificada con query de prueba).
+- [x] `ci.yml` tiene el job `e2e` con upload del reporte solo en fallo, y el job `ci` original sigue con lint → typecheck → test → build.
+- [x] `test-results/` y `playwright-report/` están en `.gitignore`.
+- [x] `npm test` (unit), `npx tsc --noEmit` y `npm run lint` siguen en verde.
+- [x] `AGENTS.md` ya no dice "No test runner is configured" y documenta `npm run test:e2e`.
+- [x] No se modificó `.github/workflows/opencode.yml` ni la lógica de la app (los tests no tocan `app/` ni `components/`).
 
 ## Decisiones tomadas y descartadas
 
