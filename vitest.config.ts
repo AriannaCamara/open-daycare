@@ -13,5 +13,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Los specs de e2e/ son de Playwright, no de Vitest (el include por
+    // defecto también agarra *.spec.ts).
+    exclude: ["**/node_modules/**", "**/dist/**", "e2e/**"],
   },
 });

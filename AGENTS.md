@@ -46,7 +46,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `npm run build` / `npm start` — production build / serve.
 - `npm run lint` — `eslint` (flat config; no file args needed).
 - `npx tsc --noEmit` — typecheck (no dedicated script; `tsconfig` already sets `noEmit`).
-- No test runner is configured. Verify UI changes with the Playwright MCP.
+- `npm test` — unit tests with Vitest (`*.test.ts`, corren con `vitest run`).
+- `npm run test:e2e` — E2E con Playwright (`e2e/*.spec.ts`): levanta un build de producción vía `webServer` (`npm run build && npm start`) y corre contra Chromium. Requiere `npx playwright install chromium` la primera vez. Override de URL con `E2E_BASE_URL` (default `http://localhost:3000`).
+- Verify UI changes with the Playwright MCP or with `npm run test:e2e`.
 
 ## Design references (source of truth for UI)
 
