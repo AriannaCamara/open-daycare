@@ -56,18 +56,18 @@ __tests__/ o tests junto      # nuevos (archivos *.test.ts)
 
 ## Criterios de aceptación
 
-- [ ] Existe `vitest.config.ts` y `vitest` está en `devDependencies`.
-- [ ] `npm test` corre `vitest run` y termina en verde.
-- [ ] `containsProfanity` tiene tests para: texto limpio, texto con palabra prohibida, mayúsculas/mezcla y coincidencia parcial.
-- [ ] `calculateAge` tiene tests para: fecha pasada reciente, fecha pasada lejana y caso borde de cumpleaños.
-- [ ] `formatSleepMinutes` tiene tests para 0, minutos < 60 y horas + minutos.
-- [ ] `isStaffRole` y `roleLabel` tienen tests para `staff`, `parent` y `null`.
-- [ ] `formatRelativeTime` y `formatPostTime` tienen tests para al menos dos instantes distintos (hace minutos vs hace días).
-- [ ] Cada archivo de `app/_data/` y `utils/profanity.ts` listado en el alcance tiene al menos un archivo `*.test.ts`.
-- [ ] `.github/workflows/ci.yml` incluye `npm test` después de `npx tsc --noEmit` y antes de `npm run build`.
-- [ ] `npm run lint` y `npx tsc --noEmit` siguen en verde (los tests no rompen tipos ni lint).
-- [ ] No se modificó `.github/workflows/opencode.yml`.
-- [ ] No se modificó la lógica de la app: solo `package.json`, `vitest.config.ts`, archivos de test y `ci.yml`.
+- [x] Existe `vitest.config.ts` y `vitest` está en `devDependencies`.
+- [x] `npm test` corre `vitest run` y termina en verde.
+- [x] `containsProfanity` tiene tests para: texto limpio, texto con palabra prohibida, mayúsculas/mezcla y coincidencia parcial.
+- [x] `calculateAge` tiene tests para: fecha pasada reciente, fecha pasada lejana y caso borde de cumpleaños.
+- [x] `formatSleepMinutes` tiene tests para 0, minutos < 60 y horas + minutos.
+- [x] `isStaffRole` y `roleLabel` tienen tests para `staff`, `parent` y `null`.
+- [x] `formatRelativeTime` y `formatPostTime` tienen tests para al menos dos instantes distintos (hace minutos vs hace días).
+- [x] Cada archivo de `app/_data/` y `utils/profanity.ts` listado en el alcance tiene al menos un archivo `*.test.ts`.
+- [x] `.github/workflows/ci.yml` incluye `npm test` después de `npx tsc --noEmit` y antes de `npm run build`.
+- [x] `npm run lint` y `npx tsc --noEmit` siguen en verde (los tests no rompen tipos ni lint).
+- [x] No se modificó `.github/workflows/opencode.yml`.
+- [x] No se modificó la lógica de la app: solo `package.json`, `vitest.config.ts`, archivos de test y `ci.yml`.
 
 ## Decisiones tomadas y descartadas
 
