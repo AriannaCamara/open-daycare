@@ -26,7 +26,7 @@ interface AddChildModalProps {
 }
 
 const labelClassName =
-  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]";
+  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted";
 const baseInputClassName =
   "w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:border-[#F2937A] focus:outline-2 focus:outline-offset-2 focus:outline-[#B3452E]";
 const errorTextClassName =
@@ -164,7 +164,7 @@ export function AddChildModal({
           <button
             type="button"
             onClick={handleClose}
-            className="cursor-pointer text-[15px] font-bold text-[#94887B]"
+            className="cursor-pointer text-[15px] font-bold text-muted"
           >
             Cancelar
           </button>
@@ -174,7 +174,7 @@ export function AddChildModal({
           <button
             type="submit"
             disabled={saving}
-            className="cursor-pointer text-[15px] font-extrabold text-[#D9583C] disabled:opacity-60"
+            className="cursor-pointer text-[15px] font-extrabold text-accent disabled:opacity-60"
           >
             {saving ? "Guardando…" : "Guardar"}
           </button>

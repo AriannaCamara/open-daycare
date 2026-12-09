@@ -30,38 +30,38 @@ export const postKindStyles: Record<
 > = {
   meal: {
     label: postKindLabels.meal,
-    solid: { bg: "#F4DC8E", text: "#9A7B1E" },
-    pill: { bg: "#F3E7C4", text: "#9A7B1E" },
+    solid: { bg: "#F4DC8E", text: "#755D17" },
+    pill: { bg: "#F3E7C4", text: "#755D17" },
   },
   nap: {
     label: postKindLabels.nap,
-    solid: { bg: "#E7DCF6", text: "#7B5FC0" },
-    pill: { bg: "#E7DCF6", text: "#7B5FC0" },
+    solid: { bg: "#E7DCF6", text: "#6C53A9" },
+    pill: { bg: "#E7DCF6", text: "#6C53A9" },
   },
   activity: {
     label: postKindLabels.activity,
-    solid: { bg: "#2E89A6", text: "#fff" },
-    pill: { bg: "#C7E7F1", text: "#1F7A93" },
+    solid: { bg: "#2A7E99", text: "#fff" },
+    pill: { bg: "#C7E7F1", text: "#1B6B81" },
   },
   achievement: {
     label: postKindLabels.achievement,
-    solid: { bg: "#CFEBD8", text: "#3E9B6C" },
-    pill: { bg: "#CFEBD8", text: "#3E9B6C" },
+    solid: { bg: "#CFEBD8", text: "#2D714F" },
+    pill: { bg: "#CFEBD8", text: "#2D714F" },
   },
   mood: {
     label: postKindLabels.mood,
-    solid: { bg: "#F9D2DE", text: "#C56486" },
-    pill: { bg: "#F9D2DE", text: "#C56486" },
+    solid: { bg: "#F9D2DE", text: "#904962" },
+    pill: { bg: "#F9D2DE", text: "#904962" },
   },
   photo: {
     label: postKindLabels.photo,
-    solid: { bg: "#FBD8CC", text: "#D9684A" },
-    pill: { bg: "#FBD8CC", text: "#D9684A" },
+    solid: { bg: "#FBD8CC", text: "#9B4A35" },
+    pill: { bg: "#FBD8CC", text: "#9B4A35" },
   },
   announcement: {
     label: postKindLabels.announcement,
-    solid: { bg: "#CCD8F4", text: "#4E72C8" },
-    pill: { bg: "#CCD8F4", text: "#4E72C8" },
+    solid: { bg: "#CCD8F4", text: "#3E5A9E" },
+    pill: { bg: "#CCD8F4", text: "#3E5A9E" },
   },
 };
 

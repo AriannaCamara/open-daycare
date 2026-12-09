@@ -30,7 +30,7 @@ const MIN_PASSWORD_LENGTH = 6;
 const cardClassName =
   "mb-[18px] rounded-[18px] border border-border bg-surface px-[22px] py-[18px]";
 const sectionLabelClassName =
-  "mb-[14px] text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]";
+  "mb-[14px] text-[12.5px] font-extrabold tracking-[0.8px] text-muted";
 
 // Copy por panel (referencias mi-cuenta / familia-cuenta), mismas columnas.
 const notificationLabels: Record<AccountViewProps["panel"], [string, string]> = {
@@ -305,14 +305,14 @@ export function AccountView({
                   {currentName}
                 </div>
                 {nameSaved && (
-                  <span className="text-[13px] font-bold text-[#3E8B62]">
+                  <span className="text-[13px] font-bold text-[#367855]">
                     Guardado ✓
                   </span>
                 )}
               </div>
             )}
             {email && (
-              <div className="truncate text-[14px] text-[#94887B]">{email}</div>
+              <div className="truncate text-[14px] text-muted">{email}</div>
             )}
             {subtitle && (
               <div className="mt-0.5 text-[13px] text-muted-strong">
@@ -387,7 +387,7 @@ export function AccountView({
                       {child.ageYears} años · Sala {child.roomName}
                     </div>
                   </div>
-                  <span className="text-[13px] text-[#94887B]">Fotos</span>
+                  <span className="text-[13px] text-muted">Fotos</span>
                   <Toggle
                     checked={child.photoConsent}
                     label={`Fotos de ${child.fullName}`}
@@ -428,7 +428,7 @@ export function AccountView({
               <div className="mb-[14px]">
                 <label
                   htmlFor="account-new-password"
-                  className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]"
+                  className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted"
                 >
                   NUEVA CONTRASEÑA
                 </label>
@@ -448,7 +448,7 @@ export function AccountView({
               <div className="mb-[14px]">
                 <label
                   htmlFor="account-confirm-password"
-                  className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]"
+                  className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted"
                 >
                   CONFIRMAR CONTRASEÑA
                 </label>
@@ -467,7 +467,7 @@ export function AccountView({
               </div>
 
               {passwordSaved && (
-                <p className="mb-[14px] rounded-[12px] border border-[#B9DEC4] bg-[#E4F3E9] px-4 py-3 text-[13.5px] font-semibold text-[#3E8B62]">
+                <p className="mb-[14px] rounded-[12px] border border-[#B9DEC4] bg-[#E4F3E9] px-4 py-3 text-[13.5px] font-semibold text-[#367855]">
                   Contraseña actualizada.
                 </p>
               )}

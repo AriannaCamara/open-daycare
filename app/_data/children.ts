@@ -36,12 +36,12 @@ export const avatarToneStyles: Record<
   AvatarTone,
   { background: string; text: string }
 > = {
-  sky: { background: "#A9D9E8", text: "#1F7A93" },
-  pink: { background: "#F4B8CC", text: "#C44A7A" },
-  mint: { background: "#B9DEC4", text: "#3E8B62" },
-  yellow: { background: "#F4DC8E", text: "#9A7B1E" },
-  lilac: { background: "#C9B6E8", text: "#7B5FC0" },
-  blue: { background: "#A9C7E8", text: "#3A6EA5" },
+  sky: { background: "#A9D9E8", text: "#186074" },
+  pink: { background: "#F4B8CC", text: "#8B3456" },
+  mint: { background: "#B9DEC4", text: "#2E6648" },
+  yellow: { background: "#F4DC8E", text: "#755D17" },
+  lilac: { background: "#C9B6E8", text: "#544183" },
+  blue: { background: "#A9C7E8", text: "#2B527C" },
 };
 
 export function parentStatusLabel(
@@ -57,8 +57,8 @@ export const parentStatusStyles: Record<
   ParentStatus,
   { background: string; text: string }
 > = {
-  active: { background: "#CFEBD8", text: "#3E9B6C" },
-  pending: { background: "#F7E7A6", text: "#9A7B1E" },
+  active: { background: "#CFEBD8", text: "#2D714F" },
+  pending: { background: "#F7E7A6", text: "#755D17" },
 };
 
 export const children: Child[] = [

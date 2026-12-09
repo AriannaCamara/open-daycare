@@ -154,7 +154,7 @@ export function FamilyFeedView({
                   setEditingPost(null);
                   setOpen(true);
                 }}
-                className="flex cursor-pointer items-center gap-2 rounded-[14px] border-none bg-accent-ghost px-4 py-2.5 text-[14px] font-extrabold text-[#E0654A] shadow-[0_4px_14px_-10px_rgba(120,90,60,0.4)]"
+                className="flex cursor-pointer items-center gap-2 rounded-[14px] border-none bg-accent-ghost px-4 py-2.5 text-[14px] font-extrabold text-accent shadow-[0_4px_14px_-10px_rgba(120,90,60,0.4)]"
               >
                 <PlusIcon />
                 Crear publicación
@@ -196,7 +196,7 @@ export function FamilyFeedView({
           </div>
 
           <div className="mb-3.5 flex items-center gap-3.5">
-            <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+            <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-muted">
               HOY · {dateLabel.toUpperCase()}
             </span>
             <span className="h-px flex-1 bg-divider" />

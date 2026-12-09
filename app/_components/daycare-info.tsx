@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import type {
   DaycareContact,
   DaycareInfo,
@@ -100,9 +101,13 @@ function TeamRow({ member, divider }: { member: TeamMember; divider: boolean }) 
       className={`flex items-center gap-3 px-[18px] py-[15px] ${divider ? "border-t border-line" : ""}`}
     >
       {member.avatarUrl ? (
-        <img
+        <Image
           src={member.avatarUrl}
           alt={member.fullName}
+          width={38}
+          height={38}
+          unoptimized
+          loading="eager"
           className={`${avatarClassName} object-cover`}
         />
       ) : (

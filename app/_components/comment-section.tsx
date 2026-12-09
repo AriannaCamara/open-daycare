@@ -46,7 +46,7 @@ function SendIcon() {
 }
 
 const inputClassName =
-  "min-w-0 flex-1 rounded-[14px] border-[1.5px] border-border bg-white px-4 py-[13px] text-[15px] text-ink outline-none placeholder:text-[#B6A99B]";
+  "min-w-0 flex-1 rounded-[14px] border-[1.5px] border-border bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:border-[#F2937A] focus:outline-2 focus:outline-offset-2 focus:outline-[#B3452E]";
 
 const linkButtonClassName =
   "cursor-pointer border-none bg-transparent p-0 text-[13px] font-extrabold text-[#B3452E]";
@@ -149,7 +149,7 @@ export function CommentSection({
 
   return (
     <div className="mt-3.5 border-t border-line pt-3.5">
-      <div className="mb-3 text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+      <div className="mb-3 text-[12.5px] font-extrabold tracking-[0.8px] text-muted">
         COMENTARIOS · {comments.length}
       </div>
 

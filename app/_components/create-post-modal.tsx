@@ -11,6 +11,7 @@ import {
   type RoomOption,
 } from "@/app/_data/feed";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import Image from "next/image";
 import { SelectDropdown } from "@/app/_components/select-dropdown";
 
 type ModalMode = "create" | "edit";
@@ -67,7 +68,7 @@ const kindOrder: { kind: PostKind; label: string }[] = [
 const familyKinds = new Set<PostKind>(["activity", "mood", "photo"]);
 
 const sectionLabelClassName =
-  "mb-2.5 text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]";
+  "mb-2.5 text-[12px] font-extrabold tracking-[0.7px] text-muted";
 
 const childPillClassName =
   "flex cursor-pointer items-center gap-2 rounded-full border-[1.5px] px-3.5 py-1.5 text-[14px] font-bold";
@@ -310,7 +311,7 @@ export function CreatePostModal({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="cursor-pointer text-[15px] font-bold text-[#94887B] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer text-[15px] font-bold text-muted disabled:cursor-not-allowed disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -320,7 +321,7 @@ export function CreatePostModal({
           <button
             type="submit"
             disabled={submitting}
-            className="cursor-pointer text-[15px] font-extrabold text-[#D9583C] disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer text-[15px] font-extrabold text-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? busyLabel : isEdit ? "Guardar" : "Publicar"}
           </button>
@@ -432,9 +433,13 @@ export function CreatePostModal({
           <div className="flex flex-wrap gap-3">
             {keptPhotos.map((photo) => (
               <div key={photo.id} className="relative size-24">
-                <img
+                <Image
                   src={photo.url}
                   alt="Foto de la publicación"
+                  width={96}
+                  height={96}
+                  unoptimized
+                  loading="eager"
                   className="size-24 rounded-[14px] border border-[#ECE0D0] object-cover"
                 />
                 <button
@@ -459,9 +464,13 @@ export function CreatePostModal({
             ))}
             {newPhotos.map((photo) => (
               <div key={photo.previewUrl} className="relative size-24">
-                <img
+                <Image
                   src={photo.previewUrl}
                   alt="Foto seleccionada"
+                  width={96}
+                  height={96}
+                  unoptimized
+                  loading="eager"
                   className="size-24 rounded-[14px] border border-[#ECE0D0] object-cover"
                 />
                 <button

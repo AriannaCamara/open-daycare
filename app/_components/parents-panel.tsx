@@ -93,7 +93,7 @@ export function ParentsPanel({
       </button>
 
       <div className="rounded-[16px] border border-border bg-surface px-[18px] py-4">
-        <div className="mb-3.5 text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+        <div className="mb-3.5 text-[12.5px] font-extrabold tracking-[0.8px] text-muted">
           PADRES VINCULADOS
         </div>
         <div className="flex flex-col gap-3.5">

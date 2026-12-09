@@ -310,7 +310,7 @@ function SidebarContent({
             type="button"
             title="Cerrar sesión"
             onClick={handleLogout}
-            className="flex size-8 flex-none cursor-pointer items-center justify-center rounded-[10px] bg-cream text-[#94887B]"
+            className="flex size-8 flex-none cursor-pointer items-center justify-center rounded-[10px] bg-cream text-muted"
           >
             <LogoutIcon />
           </button>

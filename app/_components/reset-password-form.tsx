@@ -131,7 +131,7 @@ export function ResetPasswordForm() {
         <div className="mb-[14px]">
           <label
             htmlFor="reset-new-password"
-            className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]"
+            className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted"
           >
             NUEVA CONTRASEÑA
           </label>
@@ -151,7 +151,7 @@ export function ResetPasswordForm() {
         <div className="mb-[14px]">
           <label
             htmlFor="reset-confirm-password"
-            className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]"
+            className="mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted"
           >
             CONFIRMAR CONTRASEÑA
           </label>

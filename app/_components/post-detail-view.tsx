@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   addComment,
@@ -211,9 +212,13 @@ export function PostDetailView({
               href={`/posts/${post.id}/photos/${photo.id}`}
               className="mt-4 block"
             >
-              <img
+              <Image
                 src={photo.url}
                 alt="Foto de la publicación"
+                width={760}
+                height={280}
+                unoptimized
+                loading="eager"
                 className="h-[280px] w-full rounded-[16px] object-cover"
               />
             </Link>

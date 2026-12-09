@@ -3,6 +3,7 @@ import { postKindLabels, postKindStyles } from "@/app/_data/feed";
 import type { ActionResult } from "@/app/_actions/engagement";
 import { CommentSection } from "@/app/_components/comment-section";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 
 interface PostCardProps {
@@ -39,31 +40,31 @@ interface KindVisual {
 export const kindVisuals: Record<PostKind, KindVisual> = {
   meal: {
     dot: "bg-[#9A7B1E]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   nap: {
     dot: "bg-[#7B5FC0]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   activity: {
     dot: "bg-[#2E89A6]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   achievement: {
     dot: "bg-[#3E9B6C]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   mood: {
     dot: "bg-[#C56486]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   photo: {
     dot: "bg-[#D9684A]",
-    avatar: "bg-[#A9D9E8] text-[#1F7A93]",
+    avatar: "bg-[#A9D9E8] text-[#186074]",
   },
   announcement: {
     dot: "bg-[#4E72C8]",
-    avatar: "bg-[#CCD8F4] text-[#4E72C8]",
+    avatar: "bg-[#CCD8F4] text-[#3E5A9E]",
   },
 };
 
@@ -199,9 +200,13 @@ export function PostCard({
           onClick={(event) => event.stopPropagation()}
           className="mt-3.5 block"
         >
-          <img
+          <Image
             src={post.photos[0].url}
             alt="Foto de la publicación"
+            width={600}
+            height={200}
+            unoptimized
+            loading="eager"
             className="h-[200px] w-full rounded-2xl object-cover"
           />
         </Link>
