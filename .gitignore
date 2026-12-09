@@ -20,6 +20,9 @@
 /playwright-report/
 /playwright/.cache/
 
+# video crudo del grabador de la demo (SPEC 42)
+/.demo-raw/
+
 # MCPs
 .playwright-mcp/*
 

@@ -1,6 +1,6 @@
 # SPEC 42 — GIF de demo en el README
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 41 (cuenta familia demo)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Agregar al README una sección "Demo en acción" con una grabación corta del flujo central (staff publica un momento → aparece en el feed de la familia), para que el portafolio se entienda sin leer una sola línea de texto.
@@ -47,13 +47,13 @@ docs/development.md                      # modificado (cómo regenerarlo)
 
 ## Criterios de aceptación
 
-- [ ] Existe `docs/screenshots/demo.gif` (o `.mp4`) de 5-8 s y ≤3 MB.
-- [ ] Existe `scripts/record-demo.mjs` y con un solo comando regenera el clip (grabación reproducible, no manual).
-- [ ] El clip muestra el flujo completo: publicación staff → visualización en el feed familiar.
-- [ ] El README tiene la sección "Demo en acción" con el embed y es visible en GitHub.
-- [ ] `docs/development.md` documenta cómo regenerar el clip (comando de `scripts/record-demo.mjs`).
-- [ ] No contiene datos personales reales (solo la demo).
-- [ ] `npm run lint` y `npx tsc --noEmit` siguen en verde.
+- [x] Existe `docs/screenshots/demo.gif` (o `.mp4`) de 5-8 s y ≤3 MB.
+- [x] Existe `scripts/record-demo.mjs` y con un solo comando regenera el clip (grabación reproducible, no manual).
+- [x] El clip muestra el flujo completo: publicación staff → visualización en el feed familiar.
+- [x] El README tiene la sección "Demo en acción" con el embed y es visible en GitHub.
+- [x] `docs/development.md` documenta cómo regenerar el clip (comando de `scripts/record-demo.mjs`).
+- [x] No contiene datos personales reales (solo la demo).
+- [x] `npm run lint` y `npx tsc --noEmit` siguen en verde.
 
 ## Decisiones tomadas y descartadas
 
@@ -65,6 +65,8 @@ docs/development.md                      # modificado (cómo regenerarlo)
 
 2. **Límite de 3 MB.** GitHub comprime/estruñe los GIFs grandes y se ven mal; MP4 es mucho más liviano si el GIF no llega. *Descartado:* GIF de alta calidad sin límite (rompe la carga del README).
 3. **Grabación con Playwright.** Ya está instalado por la SPEC 41, es reproducible y no necesita herramienta externa. *Descartado:* grabador de pantalla manual (no reproducible).
+4. **Título de sección en inglés ("Demo in action").** El README es 100% en inglés; el usuario aprobó el título en inglés para mantener la consistencia (el criterio de aceptación lo cita en español). *Descartado:* "Demo en acción" literal (rompería la coherencia del README).
+5. **Grabar en ventana visible (`headless: false`).** En modo headless el screencast de Chromium se congela después de una navegación con streaming (PPR): el video quedaba congelado en el último frame aunque la página sí pintaba. *Descartado:* headless (video inutilizable).
 
 ## Riesgos
 
