@@ -163,6 +163,36 @@ Hace login como el staff demo (sin service role) y verifica cada path con URL fi
 
 Los objetos de Storage no se borran con el reset; si hay fotos huérfanas de visitadores, limpiarlas desde el dashboard (Storage → `post-photos`).
 
+## GIF de demo (SPEC 42)
+
+El README muestra un clip de 5-8 s (`docs/screenshots/demo.gif`) con el flujo central: el staff publica un momento y la familia lo ve en su feed. Para regenerarlo:
+
+```bash
+# 1. Build local sirviendo en :3000 (el script verifica que haya servidor)
+npm run build && npm start
+
+# 2. Grabar el flujo completo (abre una ventana de Chromium, ~15 s)
+#    → video crudo en .demo-raw/demo-raw.webm (gitignored)
+#    La limpieza previa borra por la UI el post de la corrida anterior.
+node scripts/record-demo.mjs
+
+# 3. Detectar los tiempos de corte (cambian en cada corrida)
+FF=node_modules/ffmpeg-static/ffmpeg.exe   # o "ffmpeg" si está en el PATH
+$FF -i .demo-raw/demo-raw.webm -vf "select='gt(scene,0.25)',showinfo" -f null -
+
+# 4. Recortar los momentos clave y codificar el GIF (paleta reducida)
+$FF -i .demo-raw/demo-raw.webm -filter_complex \
+  "[0:v]trim=A_INICIO:A_FIN,setpts=PTS-STARTPTS,scale=640:-2,fps=12[a]; \
+   [0:v]trim=B_INICIO:B_FIN,setpts=PTS-STARTPTS,scale=640:-2,fps=12[b]; \
+   [a][b]concat=n=2:v=1:a=0,split[s0][s1]; \
+   [s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3" \
+  -loop 0 docs/screenshots/demo.gif
+```
+
+- Los dos segmentos son **publicación staff** (modal → post en el feed) y **vista familia** (login → post en el feed). Juntos deben quedar en **5-8 s** y el GIF final en **≤3 MB**; si el GIF no entra, entregar MP4 H.264 (`-c:v libx264 -pix_fmt yuv420p`) en vez de GIF.
+- `ffmpeg` viene de la devDependency `ffmpeg-static`: no requiere instalar nada aparte.
+- El script corre en **ventana visible** (`headless: false`): en modo headless el screencast de Chromium se congela después de una navegación y el video queda congelado en el último frame.
+
 ## Estructura
 
 ```

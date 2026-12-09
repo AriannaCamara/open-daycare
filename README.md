@@ -34,6 +34,12 @@ The demo account is a **staff** login into a sandbox daycare ("Guardería Demo":
 | --- | --- |
 | ![Staff feed](docs/screenshots/staff-feed.png) | ![Family feed](docs/screenshots/family-feed.png) |
 
+## 🎬 Demo in action
+
+Staff publishes a moment from the modal → it shows up in the family feed, in real time. The whole product in one clip:
+
+![Demo: staff publishes a moment and the family sees it in their feed](docs/screenshots/demo.gif)
+
 ## ✨ Features
 
 ### 👩‍🏫 Staff panel (`/staff`)
