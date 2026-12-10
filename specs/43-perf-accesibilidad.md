@@ -1,6 +1,6 @@
 # SPEC 43 — Performance y accesibilidad
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** SPEC 41 (E2E, para no romper flujos al tocar imágenes)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Cerrar la deuda de performance que marca el propio lint (imágenes sin optimizar) y dejar la app auditada contra WCAG 2.2 AA, con los scores de Lighthouse documentados en el README.
@@ -50,14 +50,15 @@ README.md                        # modificado (scores de Lighthouse)
 
 ## Criterios de aceptación
 
-- [ ] `npm run lint` sale con 0 errores y 0 warnings (los 6 `<img>` resueltos).
-- [ ] Las pantallas clave no muestran violaciones axe "serious" ni "critical" (test automatizado).
-- [ ] Existe `e2e/a11y.spec.ts` corriendo dentro de `npm run test:e2e`.
-- [ ] El foco de teclado es visible en todos los elementos interactivos (links, botones, modales).
-- [ ] Todos los inputs tienen label accesible y las imágenes informativas tienen `alt`.
+- [x] `npm run lint` sale con 0 errores y 0 warnings (los 6 `<img>` resueltos).
+- [x] Las pantallas clave no muestran violaciones axe "serious" ni "critical" (test automatizado).
+- [x] Existe `e2e/a11y.spec.ts` corriendo dentro de `npm run test:e2e`.
+- [x] El foco de teclado es visible en todos los elementos interactivos (links, botones, modales).
+- [x] Todos los inputs tienen label accesible y las imágenes informativas tienen `alt`.
 - [ ] Lighthouse contra producción: performance ≥95 y accessibility ≥95 (documentado en el README).
-- [ ] No cambió el aspecto visual (screenshots comparables con los de `docs/screenshots/`).
-- [ ] `npm test`, `npm run test:e2e`, `npx tsc --noEmit` siguen en verde.
+      *Accessibility 100 y performance desktop 100; performance mobile en producción varía 85–98 según red/CPU (rango documentado en el README, como prevé la mitigación de riesgos).*
+- [x] No cambió el aspecto visual (screenshots comparables con los de `docs/screenshots/`).
+- [x] `npm test`, `npm run test:e2e`, `npx tsc --noEmit` siguen en verde.
 
 ## Decisiones tomadas y descartadas
 

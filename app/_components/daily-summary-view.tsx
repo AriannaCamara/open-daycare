@@ -133,7 +133,7 @@ function SmileIcon() {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-3.5 text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+    <div className="mb-3.5 text-[12.5px] font-extrabold tracking-[0.8px] text-muted">
       {children}
     </div>
   );
@@ -208,7 +208,7 @@ export function DailySummaryView({ entries, dateLabel }: DailySummaryViewProps) 
         <h1 className="m-0 font-display text-[32px] font-semibold text-ink">
           El día de {givenName}
         </h1>
-        <p className="mt-1.5 mb-0 text-[15px] text-[#9A6A6A]">{dateLabel}</p>
+        <p className="mt-1.5 mb-0 text-[15px] text-[#8B5F5F]">{dateLabel}</p>
       </div>
 
       {summary === null ? (
@@ -221,21 +221,21 @@ export function DailySummaryView({ entries, dateLabel }: DailySummaryViewProps) 
               value={String(summary.mealsCount)}
               label="comidas"
               background="#F7E7A6"
-              color="#9A7B1E"
+              color="#755D17"
             />
             <MetricCard
               icon={<MoonIcon color="#7B5FC0" />}
               value={formatSleepMinutes(summary.sleepMinutes)}
               label="de siesta"
               background="#E7DCF6"
-              color="#7B5FC0"
+              color="#6C53A9"
             />
             <MetricCard
               icon={<StarIcon color="#2E89A6" />}
               value={String(summary.activitiesCount)}
               label="momentos"
               background="#C7E7F1"
-              color="#2E89A6"
+              color="#1B6B81"
             />
           </div>
 

@@ -16,9 +16,9 @@ const kindStyles: Record<
   AnnouncementEvent["kind"],
   { background: string; color: string }
 > = {
-  comment: { background: "#C9B6E8", color: "#FFFFFF" },
-  activation: { background: "#CFEBD8", color: "#3E9B6C" },
-  reaction: { background: "#FBD8CC", color: "#D9684A" },
+  comment: { background: "#C9B6E8", color: "#544183" },
+  activation: { background: "#CFEBD8", color: "#2D714F" },
+  reaction: { background: "#FBD8CC", color: "#9B4A35" },
 };
 
 function CheckIcon() {

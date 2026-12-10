@@ -33,7 +33,7 @@ const relationOptions: { value: ParentRelation; label: string }[] = [
 ];
 
 const labelClassName =
-  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]";
+  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted";
 const baseInputClassName =
   "w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:border-[#F2937A] focus:outline-2 focus:outline-offset-2 focus:outline-[#B3452E]";
 const errorTextClassName =
@@ -236,7 +236,7 @@ export function LinkParentModal({
           <button
             type="button"
             onClick={handleClose}
-            className="flex size-[34px] flex-none cursor-pointer items-center justify-center rounded-[10px] bg-[#F0E6D8] text-[#94887B]"
+            className="flex size-[34px] flex-none cursor-pointer items-center justify-center rounded-[10px] bg-[#F0E6D8] text-muted"
           >
             <XIcon />
           </button>
@@ -281,7 +281,7 @@ export function LinkParentModal({
             <p className={errorTextClassName}>{errors.email}</p>
           )}
 
-          <div className="mb-[10px] text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]">
+          <div className="mb-[10px] text-[12px] font-extrabold tracking-[0.7px] text-muted">
             PARENTESCO
           </div>
           <div className="mb-5 flex gap-[9px]">
@@ -294,7 +294,7 @@ export function LinkParentModal({
                   onClick={() => selectRelation(option.value)}
                   className={`flex-1 cursor-pointer rounded-full border-[1.5px] px-[11px] py-[11px] text-[14px] font-extrabold ${
                     selected
-                      ? "border-[#9FB8EC] bg-[#CCD8F4] text-[#4E72C8]"
+                      ? "border-[#9FB8EC] bg-[#CCD8F4] text-[#3E5A9E]"
                       : "border-[#ECE0D0] bg-[#FFFDF9] text-[#6E6359]"
                   }`}
                 >

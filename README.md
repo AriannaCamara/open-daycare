@@ -7,6 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%20%7C%20DB%20%7C%20Storage-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%20a11y-4C9F38?logo=lighthouse&logoColor=white)](#-performance--accessibility)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **Huellitas** is a daycare management app that shares each child's day with their family in real time. Staff publish moments, photos and announcements from the rooms; parents follow along from a read-only family feed — no account juggling, no group chats.
@@ -81,6 +82,18 @@ Staff publishes a moment from the modal → it shows up in the family feed, in r
 - **Supabase** — Auth (cookie sessions via `@supabase/ssr`), Postgres with RLS, Storage (private photo bucket)
 - **Resend** for transactional emails (invitations, password recovery)
 - Deployed on **Vercel** (push to `master` deploys automatically)
+
+## ⚡ Performance & accessibility
+
+Lighthouse 13.7 (Chrome headless, `performance` + `accessibility` categories), measured on 2026-12-09 under fixed conditions:
+
+| Target | Performance (mobile) | Performance (desktop) | Accessibility |
+| --- | --- | --- | --- |
+| Production ([vercel.app](https://open-daycare-three.vercel.app)) | 85–98 (varies with network/CPU) | 100 | 95 → 100 after SPEC 43 |
+| Local production build | 93–95 | 100 | **100** |
+
+- **WCAG 2.2 AA**: `e2e/a11y.spec.ts` runs axe-core over 6 key screens and fails on any `serious`/`critical` violation.
+- Scores fluctuate mainly with Total Blocking Time (network and machine load); LCP ≈ 0.8–1.2 s and CLS = 0 across runs.
 
 ## 🚀 Quickstart
 

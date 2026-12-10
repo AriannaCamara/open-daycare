@@ -149,14 +149,14 @@ export function FeedView({
               <span className="flex-1 text-[15px] text-muted-strong">
                 Compartí un momento…
               </span>
-              <span className="flex size-[38px] items-center justify-center rounded-xl bg-accent-ghost text-[#E0654A]">
+              <span className="flex size-[38px] items-center justify-center rounded-xl bg-accent-ghost text-accent">
                 <CameraIcon />
               </span>
             </button>
           )}
 
           <div className="mb-3.5 flex items-center gap-3.5">
-            <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+            <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-muted">
               PUBLICADO HOY
             </span>
             <span className="h-px flex-1 bg-divider" />

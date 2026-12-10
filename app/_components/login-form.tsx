@@ -173,7 +173,7 @@ export function LoginForm() {
 
           <label
             htmlFor="login-email"
-            className="mb-2 block text-[12px] font-extrabold tracking-[.7px] text-[#94887B]"
+            className="mb-2 block text-[12px] font-extrabold tracking-[.7px] text-muted"
           >
             EMAIL
           </label>
@@ -206,7 +206,7 @@ export function LoginForm() {
             <>
               <label
                 htmlFor="login-password"
-                className="mb-2 mt-4 block text-[12px] font-extrabold tracking-[.7px] text-[#94887B]"
+                className="mb-2 mt-4 block text-[12px] font-extrabold tracking-[.7px] text-muted"
               >
                 CONTRASEÑA
               </label>

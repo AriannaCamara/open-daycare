@@ -17,7 +17,7 @@ interface ChildNotesProps {
 }
 
 const labelClassName =
-  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-[#94887B]";
+  "mb-2 block text-[12px] font-extrabold tracking-[0.7px] text-muted";
 const inputClassName =
   "w-full rounded-[14px] border-[1.5px] bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:border-[#F2937A] focus:outline-2 focus:outline-offset-2 focus:outline-[#B3452E]";
 const errorTextClassName = "mt-1 text-[13px] font-semibold text-[#B3452E]";

@@ -230,17 +230,17 @@ export function ActivateAccountForm({
           </div>
         </div>
 
-        <label className="mb-2 block text-[12px] font-extrabold tracking-[.7px] text-[#94887B]">
+        <label className="mb-2 block text-[12px] font-extrabold tracking-[.7px] text-muted">
           EMAIL
         </label>
         <input
           type="email"
           value={invitation.email}
           readOnly
-          className="mb-1 w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-[#F5EFE6] px-4 py-[14px] text-[15px] text-[#8A7C6D] outline-none"
+          className="mb-1 w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-[#F5EFE6] px-4 py-[14px] text-[15px] text-muted focus:outline-2 focus:outline-offset-2 focus:outline-[#B3452E]"
         />
 
-        <label className="mb-2 mt-4 block text-[12px] font-extrabold tracking-[.7px] text-[#94887B]">
+        <label className="mb-2 mt-4 block text-[12px] font-extrabold tracking-[.7px] text-muted">
           {mode === "signIn" ? "CONTRASEÑA" : "CREAR CONTRASEÑA"}
         </label>
         <input

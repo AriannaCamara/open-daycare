@@ -67,11 +67,11 @@ export function KidCard({ child, href }: KidCardProps) {
         <div className="text-[13px] text-muted-strong">{subtitle}</div>
       </div>
       {child.allergyLabel ? (
-        <span className="flex-none rounded-full bg-[#FBD8CC] px-[9px] py-[5px] text-[11px] font-extrabold text-[#D9684A]">
+        <span className="flex-none rounded-full bg-[#FBD8CC] px-[9px] py-[5px] text-[11px] font-extrabold text-[#9B4A35]">
           {child.allergyLabel}
         </span>
       ) : child.parentsCount === 0 ? (
-        <span className="flex-none rounded-full bg-[#F9D2DE] px-[9px] py-[5px] text-[11px] font-extrabold text-[#C56486]">
+        <span className="flex-none rounded-full bg-[#F9D2DE] px-[9px] py-[5px] text-[11px] font-extrabold text-[#904962]">
           VINCULAR
         </span>
       ) : (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   buildSubtitle,
   type Post,
@@ -90,9 +91,13 @@ export function PhotoViewer({ post, photo }: PhotoViewerProps) {
       </header>
 
       <main className="flex min-h-0 flex-1 items-center justify-center px-[26px]">
-        <img
+        <Image
           src={photo.url}
           alt="Foto de la publicación"
+          width={760}
+          height={570}
+          unoptimized
+          loading="eager"
           className="max-h-full max-w-[760px] rounded-[20px] object-contain"
         />
       </main>
