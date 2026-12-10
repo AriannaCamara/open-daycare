@@ -1,6 +1,6 @@
 # SPEC 40 — Tests unitarios con Vitest
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 39 (CI con GitHub Actions)
 > **Fecha:** 2026-12-07
 > **Objetivo:** Instalar Vitest como test runner y cubrir con tests unitarios la lógica pura del proyecto (fechas, roles, profanity, mapeo de niños), integrando `npm test` al pipeline de CI.

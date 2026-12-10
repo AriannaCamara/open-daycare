@@ -1,6 +1,6 @@
 # SPEC 43 — Performance y accesibilidad
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 41 (E2E, para no romper flujos al tocar imágenes)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Cerrar la deuda de performance que marca el propio lint (imágenes sin optimizar) y dejar la app auditada contra WCAG 2.2 AA, con los scores de Lighthouse documentados en el README.
