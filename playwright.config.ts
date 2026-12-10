@@ -19,6 +19,7 @@ export default defineConfig({
     command: "npm run build && npm start",
     url: baseURL,
     reuseExistingServer: !process.env.CI,
-    timeout: 300_000,
+    // En CI el build de Turbopack + start puede superar los 5 minutos.
+    timeout: 600_000,
   },
 });

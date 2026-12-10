@@ -8,6 +8,10 @@ on:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    # NEXT_PUBLIC_* son publicos: van embebidos en el bundle del cliente.
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://mkiubklmyoxxojdyxnbx.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_yFWOD5p0LRDCQWM_upW5qA_Nk9qTqpA
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -15,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -23,6 +27,11 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      # Los tipos generados (PageProps/LayoutProps) viven en .next/types; en un
+      # checkout limpio no existen hasta que next typegen los regenera.
+      - name: Generate route types
+        run: npx next typegen
 
       - name: Typecheck
         run: npx tsc --noEmit
@@ -39,6 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       E2E_BASE_URL: http://localhost:3000
+      # Los tests hacen login real contra Supabase (cuentas del seed demo).
+      NEXT_PUBLIC_SUPABASE_URL: https://mkiubklmyoxxojdyxnbx.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_yFWOD5p0LRDCQWM_upW5qA_Nk9qTqpA
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,7 +58,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
