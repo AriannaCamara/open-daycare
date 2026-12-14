@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 import type { AuthError } from "@supabase/supabase-js";
 import { createClient } from "@/utils/supabase/client";
 import { requestPasswordReset } from "@/app/_actions/password-reset";
+import { loginAsDemo } from "@/app/_actions/demo";
 import { BRAND_NAME, DAYCARE_NAME, PawIcon } from "@/app/_components/brand";
 
 type LoginValues = { email: string; password: string };
@@ -144,7 +145,7 @@ export function LoginForm() {
         </div>
       </div>
 
-      <main className="flex items-center justify-center px-10 py-10">
+      <main className="flex flex-col items-center justify-center gap-5 px-10 py-10">
         <form
           noValidate
           onSubmit={view === "login" ? handleSubmit : handleForgotSubmit}
@@ -327,6 +328,18 @@ export function LoginForm() {
             </>
           )}
         </form>
+
+        {/* Acceso directo a la demo: sin cuenta ni invitación (SPEC 33). */}
+        {view === "login" && (
+          <form action={loginAsDemo} className="w-full max-w-[392px]">
+            <button
+              type="submit"
+              className="block w-full cursor-pointer rounded-[15px] border-[1.5px] border-[#EADFD0] bg-white py-[14px] text-[16px] font-extrabold text-[#B3452E] transition-colors hover:bg-[#FDF6EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B3452E]"
+            >
+              Ver demo sin registro
+            </button>
+          </form>
+        )}
       </main>
     </div>
   );
